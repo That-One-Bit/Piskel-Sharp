@@ -7,6 +7,13 @@ It's the editor hosted on **[piskelapp.com](https://www.piskelapp.com)**, and wa
 along with the HTML and CSS. Piskel has been used in many ways such as the sprite editor
 of **[code.org](https://www.code.org)** and **[GDevelop's](https://gdevelop.io)** default sprite editor. Piskel Sharp is a large, in-progress modification of Piskel. It brings many unfinished, unused, and unthought of features into the editor; mostly QOL. The main highlight is the WIP language engine, ported from code.org's (now code.ai) implementation without relying on its resources. PSKL# is available on the **[Multi-Bit-Catalogue](https://that-one-bit.github.io/Multi-Bit-Catalogue/)**.
 
+A short overview shows the PSKL# adds:
+• Language support
+• Additional UI improvements
+• Filled shape tools
+• New themes and customization
+• Ongoing updates
+
 ## How to Use Piskel Sharp
 
 Piskel Sharp is available on the releases page ([latest](/releases/latest), for Windows, OSX (macOS) Intel and Arm, Linux, and PreWeb).
