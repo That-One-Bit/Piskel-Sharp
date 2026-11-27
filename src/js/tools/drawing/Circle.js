@@ -41,7 +41,7 @@
     var angle;
     var r;
 
-    if (event.ctrlKey) {
+    if (this.filled) {
       for (x = coords.x0; x <= xC; x++) {
         angle = Math.acos((x - xC) / rX);
         y = Math.round(rY * Math.sin(angle) + yC);
@@ -58,7 +58,8 @@
           pixels.push([xCoord, 2 * yC - y]);
         }
       }
-    } else {
+      return pixels;
+    }
 
     if (penSize == 1) {
       for (x = coords.x0 ; x <= xC ; x++) {
@@ -104,7 +105,6 @@
           pixels.push([xC - x - evenX, yC - y - evenY]);
         }
       }
-    }
     }
 
     return pixels;

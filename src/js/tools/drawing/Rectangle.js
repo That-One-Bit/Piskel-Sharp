@@ -22,14 +22,10 @@
   ns.Rectangle.prototype.draw = function (col, row, color, targetFrame, penSize) {
     var rectangle = pskl.PixelUtils.getOrderedRectangleCoordinates(this.startCol, this.startRow, col, row);
 
-    if (event.ctrlKey) {
-      for (var x = rectangle.x0; x <= rectangle.x1; x++) {
-      for (var y = rectangle.y0; y <= rectangle.y1; y++) {
-        targetFrame.setPixel(x, y, color);
-    }}} else {
-      for (var x = rectangle.x0; x <= rectangle.x1; x++) {
+    for (var x = rectangle.x0; x <= rectangle.x1; x++) {
       for (var y = rectangle.y0; y <= rectangle.y1; y++) {
         if (
+          this.filled ||
           x > rectangle.x1 - penSize ||
           x < rectangle.x0 + penSize ||
           y > rectangle.y1 - penSize ||
@@ -38,7 +34,6 @@
           targetFrame.setPixel(x, y, color);
         }
       }
-    }
     }
   };
 })();

@@ -2,12 +2,16 @@
   var ns = $.namespace('pskl.tools.drawing');
   /**
    * Abstract shape tool class, parent to all shape tools (rectangle, circle).
-   * Shape tools should override only the draw method
+   * Shape tools should override only the draw method.
+   * During draw, this.filled tells whether the shape should be filled (Ctrl held).
    */
   ns.ShapeTool = function(i18n) {
     // Shapes's first point coordinates (set in applyToolAt)
     this.startCol = null;
     this.startRow = null;
+
+    // Whether the shape is filled (set from Ctrl state, restored on replay)
+    this.filled = false;
 
     this.tooltipDescriptors = [
       {key : 'ctrl', description : i18n.shapeToolDrawingDescriptorFillShape()},
@@ -28,6 +32,7 @@
     $.publish(Events.DRAG_START, [col, row]);
     this.startCol = col;
     this.startRow = row;
+    this.filled = !!(event && event.ctrlKey);
 
     // Drawing the first point of the rectangle in the fake overlay canvas:
     var penSize = pskl.app.penSizeService.getPenSize();
@@ -35,6 +40,8 @@
   };
 
   ns.ShapeTool.prototype.moveToolAt = function(col, row, frame, overlay, event) {
+    this.filled = !!(event && event.ctrlKey);
+
     var coords = this.getCoordinates_(col, row, event);
     $.publish(Events.CURSOR_MOVED, [coords.col, coords.row]);
 
@@ -53,6 +60,8 @@
    * @override
    */
   ns.ShapeTool.prototype.releaseToolAt = function(col, row, frame, overlay, event) {
+    this.filled = !!(event && event.ctrlKey);
+
     overlay.clear();
     var coords = this.getCoordinates_(col, row, event);
     var color = this.getToolColor();
@@ -66,7 +75,8 @@
       startCol : this.startCol,
       startRow : this.startRow,
       color : color,
-      penSize : penSize
+      penSize : penSize,
+      filled : this.filled
     });
   };
 
@@ -76,6 +86,7 @@
   ns.ShapeTool.prototype.replay = function(frame, replayData) {
     this.startCol = replayData.startCol;
     this.startRow = replayData.startRow;
+    this.filled = !!replayData.filled;
     this.draw(replayData.col, replayData.row, replayData.color, frame, replayData.penSize);
   };
 
