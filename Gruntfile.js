@@ -1,3 +1,6 @@
+const { exec } = require('child_process');
+const path = require('path');
+
 module.exports = function(grunt) {
 
   // Update this variable if you don't want or can't serve on localhost
@@ -263,6 +266,7 @@ module.exports = function(grunt) {
 
     nwjs: {
       downloadUrl: "https://nwjs.io/versions.json",
+      flavor: 'sdk',
       win_x64 : {
         options: {
           mode: "build",
@@ -270,11 +274,11 @@ module.exports = function(grunt) {
           platform: "win",
           arch: "x64",
           cacheDir: './node_modules/nw',
-          outDir: './dest/windows64/',
+          outDir: './dest/desktop/windows64/',
           managedManifest: './package.nw.json',
-          manifestUrl: 'https://nwjs.io/versions.json'
+          manifestUrl: 'https://nwjs.io/versions.json' 
         },
-        src: ['./dest/prod/**/*', "./package.json", "!./dest/windows64/"]
+        src: ['./dest/prod/**/*', "./package.json", "!./dest/desktop/windows64/"]
       },
       linux_x64 : {
         options: {
@@ -283,10 +287,10 @@ module.exports = function(grunt) {
           platform: "linux",
           arch: "x64",
           cacheDir: './node_modules/nw',
-          outDir: './dest/linux64/',
+          outDir: './dest/desktop/linux64/',
           managedManifest: './package.nw.json',
         },
-        src: ['./dest/prod/**/*', "./package.json", "!./dest/linux64/"]
+        src: ['./dest/prod/**/*', "./package.json", "!./dest/desktop/linux64/"]
       },
       osx_x64 : {
         options: {
@@ -295,7 +299,7 @@ module.exports = function(grunt) {
           platform: "osx",
           arch: "x64",
           cacheDir: './node_modules/nw',
-          outDir: './dest/macOS_INTEL/',
+          outDir: './dest/desktop/macOS_INTEL/',
           managedManifest: './package.nw.json',
           app: {
             icon: './piskel.icns',
@@ -307,7 +311,7 @@ module.exports = function(grunt) {
             CFBundleVersion: "2"
           }
         },
-        src: ['./dest/prod/**/*', "./package.json", "!./dest/macOS_INTEL/"]
+        src: ['./dest/prod/**/*', "./package.json", "!./dest/desktop/macOS_INTEL/"]
       },
       osx_arm : {
         options: {
@@ -316,7 +320,7 @@ module.exports = function(grunt) {
           platform: "osx",
           arch: "arm64",
           cacheDir: './node_modules/nw',
-          outDir: './dest/macOS_ARM/',
+          outDir: './dest/desktop/macOS_ARM/',
           managedManifest: './package.nw.json',
           app: {
             icon: './piskel.icns',
@@ -328,10 +332,51 @@ module.exports = function(grunt) {
             CFBundleVersion: "2"
           }
         },
-        src: ['./dest/prod/**/*', "./package.json", "!./dest/macOS_ARM/"]
+        src: ['./dest/prod/**/*', "./package.json", "!./dest/desktop/macOS_ARM/"]
       }
-    }
+    },
   });
+
+  grunt.registerTask('winIcon', 'Change icon for windows icon as NWJS nolonger works for this', function() {
+        const done = this.async(); // Tell Grunt this is an asynchronous task
+
+        // 1. Resolve absolute paths so the CLI never gets lost on Windows 11
+        const targetExe = path.resolve(__dirname, './dest/desktop/windows64/piskel-sharp.exe');
+        const iconSource = path.resolve(__dirname, './src/img/favicon.ico');
+        const isWindows = process.platform === 'win32';
+        const winresourcerBin = path.resolve(__dirname, './node_modules/.bin/winresourcer.cmd');
+
+        // 2. Your exact CLI string using backticks for interpolation
+        // Note: Ensured colon (:) and equals (=) signs match your specific utility parameters
+        let command = ''
+        if (isWindows) {
+            // Native execution on Windows 11
+            command = `"${winresourcerBin}" --operation=Update --exeFile="${targetExe}" --resourceType=Icongroup --resourceName:IDR_MAINFRAME --resourceFile:"${iconSource}"`;
+        } else {
+            // Linux/Unix cross-compilation mode: Prepend 'wine' execution flag
+            grunt.log.writeln('✨ Linux/Unix platform detected. Wrapping call inside Wine environments...');
+            command = `wine "${winresourcerBin}" --operation=Update --exeFile="${targetExe}" --resourceType=Icongroup --resourceName:IDR_MAINFRAME --resourceFile:"${iconSource}"`;
+        }
+
+        grunt.log.writeln('Changing icon...');
+        grunt.log.writeln('Executing command: ' + command);
+
+        // 3. Execute the CLI command natively in the Windows terminal environment
+        exec(command, (error, stdout, stderr) => {
+            if (error) {
+                grunt.log.error(`winresourcer error: ${error.message}`);
+                done(false); // Fail the Grunt build if the utility crashes
+                return;
+            }
+            if (stderr) {
+                grunt.log.writeln(`winresourcer warning: ${stderr}`);
+            }
+            
+            grunt.log.ok('Successfully updated application executable resources.');
+            grunt.log.writeln(stdout);
+            done(); // Signal to Grunt that the task completed successfully
+        });
+    });
 
   // TEST TASKS
   // Run linting
@@ -351,8 +396,8 @@ module.exports = function(grunt) {
   grunt.registerTask('merge-statics', ['concat:js', 'concat:css', 'uglify']);
   grunt.registerTask('build',  ['clean:prod', 'sprite', 'merge-statics', 'build-index.html', 'replace:mainPartial', 'replace:css', 'copy:prod']);
   grunt.registerTask('build-dev',  ['clean:dev', 'sprite', 'build-index.html', 'copy:dev']);
-  grunt.registerTask('desktop', ['clean:desktop', 'default', 'nwjs:macos', 'nwjs:windows', 'nwjs:linux']);
-  grunt.registerTask('desktop-win-x64', ['clean:windows', 'default', 'nwjs:win_x64']);
+  grunt.registerTask('desktop', ['clean:desktop', 'default', 'nwjs:macos', 'nwjs:windows', 'winIcon', 'nwjs:linux']);
+  grunt.registerTask('desktop-win-x64', ['clean:windows', 'default', 'nwjs:win_x64', 'winIcon']);
   grunt.registerTask('desktop-linux-x64', ['clean:linux', 'default', 'nwjs:linux_x64']);
   grunt.registerTask('desktop-osx-x64', ['clean:macOS_intel', 'default', 'nwjs:osx_x64']);
   grunt.registerTask('desktop-osx-arm', ['clean:macOS_arm', 'default', 'nwjs:osx_arm']);
