@@ -12,7 +12,7 @@
   ns.Deserializer.deserialize = function (data, onSuccess, onError) {
     try {
       var deserializer;
-      if (data.modelVersion == Constants.MODEL_VERSION) {
+      if (data.modelVersion == pskl.Immutables.MODEL_VERSION) {
         deserializer = new ns.Deserializer(data, onSuccess);
       } else if (data.modelVersion == 1) {
         deserializer = new ns.backward.Deserializer_v1(data, onSuccess);

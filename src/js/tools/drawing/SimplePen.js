@@ -45,7 +45,7 @@ ns.SimplePen = function(i18n) {
 
   ns.SimplePen.prototype.draw = function(color, col, row, frame, overlay) {
     overlay.setPixel(col, row, color);
-    if (color === Constants.TRANSPARENT_COLOR) {
+    if (color === pskl.Immutables.TRANSPARENT_COLOR) {
       frame.setPixel(col, row, color);
     }
     this.pixels.push({

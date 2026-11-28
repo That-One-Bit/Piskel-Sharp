@@ -1,7 +1,7 @@
 /**
  * @provide pskl.tools.drawing.ShiftIndex
  *
- * @require Constants
+ * @require pskl.Immutables
  * @require pskl.utils
  */
 (function() {
@@ -42,14 +42,14 @@
 
   ns.ShiftIndex.prototype.getModifiedColor_ = function(col, row, frame, overlay, event) {
     var pixelColor = frame.getPixel(col, row);
-    var isTransparent = pixelColor === pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR);
+    var isTransparent = pixelColor === pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR);
     if (isTransparent) {
 		// Ignore transparent pixels.
-      return Constants.TRANSPARENT_COLOR;
+      return pskl.Immutables.TRANSPARENT_COLOR;
     }
 
     var overlayColor = overlay.getPixel(col, row);
-    var isPixelModified = overlayColor !== pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR);
+    var isPixelModified = overlayColor !== pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR);
     if (isPixelModified) {
 		// This pixel was already updated by the tool, reuse the current color
 		// buffered in the overlay.

@@ -30,7 +30,7 @@
     this.colorsListWidget = new pskl.widgets.ColorsList(colorsListContainer);
 
     var palette;
-    var isCurrentColorsPalette = paletteId == Constants.CURRENT_COLORS_PALETTE_ID;
+    var isCurrentColorsPalette = paletteId == pskl.Immutables.CURRENT_COLORS_PALETTE_ID;
     if (paletteId && !isCurrentColorsPalette) {
       importFileButton.style.display = 'none';
       this.setTitle('Edit Palette');
@@ -54,7 +54,7 @@
   };
 
   ns.CreatePaletteController.prototype.getCurrentColors_ = function () {
-    var palette = this.paletteService.getPaletteById(Constants.CURRENT_COLORS_PALETTE_ID);
+    var palette = this.paletteService.getPaletteById(pskl.Immutables.CURRENT_COLORS_PALETTE_ID);
     return palette.getColors();
   };
 
@@ -93,7 +93,7 @@
   ns.CreatePaletteController.prototype.deletePalette_ = function () {
     if (window.confirm('Are you sure you want to delete palette ' + this.palette.name)) {
       this.paletteService.deletePaletteById(this.palette.id);
-      pskl.UserSettings.set(pskl.UserSettings.SELECTED_PALETTE, Constants.CURRENT_COLORS_PALETTE_ID);
+      pskl.UserSettings.set(pskl.UserSettings.SELECTED_PALETTE, pskl.Immutables.CURRENT_COLORS_PALETTE_ID);
       this.closeDialog();
     }
   };

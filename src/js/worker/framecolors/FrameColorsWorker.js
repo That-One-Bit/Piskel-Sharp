@@ -1,8 +1,8 @@
 (function () {
   var ns = $.namespace('pskl.worker.framecolors');
 
-  if (Constants.TRANSPARENT_COLOR !== 'rgba(0, 0, 0, 0)') {
-    throw 'Constants.TRANSPARENT_COLOR, please update FrameColorsWorker';
+  if (pskl.Immutables.TRANSPARENT_COLOR !== 'rgba(0, 0, 0, 0)') {
+    throw 'pskl.Immutables.TRANSPARENT_COLOR, please update FrameColorsWorker';
   }
 
   ns.FrameColorsWorker = function () {

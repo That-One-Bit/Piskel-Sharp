@@ -80,7 +80,7 @@
     var minimumZoom = 1;
     // Maximum zoom is relative to the display dimensions to ensure at least 10 pixels can
     // be drawn on screen.
-    var maximumZoom = Math.min(this.displayWidth, this.displayHeight) / 10;
+    var maximumZoom = Math.min(this.displayWidth, this.displayHeight) / 5;
     zoom = pskl.utils.Math.minmax(zoom, minimumZoom, maximumZoom);
 
     if (zoom == this.zoom) {
@@ -300,7 +300,7 @@
     // on some chromebooks (cf https://github.com/piskelapp/piskel/issues/651)
     if (isZoomedOut) {
       // Draw background
-      displayContext.fillStyle = Constants.ZOOMED_OUT_BACKGROUND_COLOR;
+      displayContext.fillStyle = pskl.Mutables.ZOOMED_OUT_BACKGROUND_COLOR;
       // The -1 on the width and height here is a workaround for a Chrome-only bug
       // that was potentially fixed, but is very hardware dependant. Seems to be
       // triggered when doing clear rect or fill rect using the full width & height
@@ -333,7 +333,7 @@
       displayContext.scale(1 / z, 1 / z);
 
       var drawOrClear;
-      if (gridColor === Constants.TRANSPARENT_COLOR) {
+      if (gridColor === pskl.Immutables.TRANSPARENT_COLOR) {
         drawOrClear = displayContext.clearRect.bind(displayContext);
       } else {
         displayContext.fillStyle = gridColor;

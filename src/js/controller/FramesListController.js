@@ -260,11 +260,11 @@
     canvasContainer.classList.add('canvas-container', pskl.UserSettings.get(pskl.UserSettings.CANVAS_BACKGROUND));
 
     var height = this.zoom * this.piskelController.getCurrentFrame().getHeight();
-    var horizontalMargin = (Constants.PREVIEW_FILM_SIZE - height) / 2;
+    var horizontalMargin = (pskl.Immutables.PREVIEW_FILM_SIZE - height) / 2;
     canvasContainer.style.marginTop = horizontalMargin + 'px';
 
     var width = this.zoom * this.piskelController.getCurrentFrame().getWidth();
-    var verticalMargin = (Constants.PREVIEW_FILM_SIZE - width) / 2;
+    var verticalMargin = (pskl.Immutables.PREVIEW_FILM_SIZE - width) / 2;
     canvasContainer.style.marginLeft = verticalMargin + 'px';
     canvasContainer.style.marginRight = verticalMargin + 'px';
 
@@ -320,7 +320,7 @@
 
   ns.FramesListController.prototype.frameToPreviewCanvas_ = function (frame) {
     var canvasRenderer = new pskl.rendering.CanvasRenderer(frame, this.zoom);
-    canvasRenderer.drawTransparentAs(Constants.TRANSPARENT_COLOR);
+    canvasRenderer.drawTransparentAs(pskl.Immutables.TRANSPARENT_COLOR);
     var canvas = canvasRenderer.render();
     canvas.classList.add('tile-view', 'canvas');
     return canvas;
@@ -339,7 +339,7 @@
     var frame = this.piskelController.getCurrentFrame();
     var frameSize = Math.max(frame.getHeight(), frame.getWidth());
 
-    return Constants.PREVIEW_FILM_SIZE / frameSize;
+    return pskl.Immutables.PREVIEW_FILM_SIZE / frameSize;
   };
 
   ns.FramesListController.prototype.switchLocale_ = function (i18n) {

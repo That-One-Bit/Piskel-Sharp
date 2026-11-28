@@ -21,7 +21,7 @@
   };
 
   ns.PreviewController.prototype.init = function() {
-    var width = Constants.ANIMATED_PREVIEW_WIDTH + Constants.RIGHT_COLUMN_PADDING_LEFT;
+    var width = pskl.Immutables.ANIMATED_PREVIEW_WIDTH + pskl.Immutables.RIGHT_COLUMN_PADDING_LEFT;
     document.querySelector('.right-column').style.width = width + 'px';
 
     $.subscribe(Events.FRAME_SIZE_CHANGED, this.onFrameSizeChange_.bind(this));

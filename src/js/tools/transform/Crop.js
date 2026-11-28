@@ -107,7 +107,7 @@
     var currentPiskel = pskl.app.piskelController.getPiskel();
     var exampleFrame = currentPiskel.getLayerAt(0).getFrameAt(0);
 
-    // Anything different from Constants.TRANSPARENT_COLOR toInt().
+    // Anything different from pskl.Immutables.TRANSPARENT_COLOR toInt().
     var FAKE_COLOR = 1;
     // Create a fake frame reimplementing the forEachPixel API.
     var selectionFrame = {

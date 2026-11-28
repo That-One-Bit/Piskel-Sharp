@@ -16,7 +16,7 @@
       opacity = isNaN(opacity) ? 1 : opacity;
 
       var canvasRenderer = new pskl.rendering.CanvasRenderer(frame, zoom);
-      canvasRenderer.drawTransparentAs(Constants.TRANSPARENT_COLOR);
+      canvasRenderer.drawTransparentAs(pskl.Immutables.TRANSPARENT_COLOR);
       canvasRenderer.setOpacity(opacity);
       return canvasRenderer.render();
     },
@@ -33,7 +33,7 @@
       var context = canvas.getContext('2d');
       globalAlpha = isNaN(globalAlpha) ? 1 : globalAlpha;
       context.globalAlpha = globalAlpha;
-      transparentColor = transparentColor || Constants.TRANSPARENT_COLOR;
+      transparentColor = transparentColor || pskl.Immutables.TRANSPARENT_COLOR;
 
       if (frame instanceof pskl.model.frame.RenderedFrame) {
         context.fillRect(transparentColor, 0, 0, frame.getWidth(), frame.getHeight());
@@ -44,7 +44,7 @@
         var pixels = frame.pixels;
 
         // Replace transparent color
-        var constantTransparentColorInt = pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR);
+        var constantTransparentColorInt = pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR);
         var transparentColorInt = pskl.utils.colorToInt(transparentColor);
         if (transparentColorInt != constantTransparentColorInt) {
           pixels = frame.getPixels();
@@ -96,7 +96,7 @@
      * @param  context {CanvasRenderingContext2D} context of the canvas target
      */
     renderLine_ : function (color, x, y, width, context) {
-      if (color === Constants.TRANSPARENT_COLOR || color === null) {
+      if (color === pskl.Immutables.TRANSPARENT_COLOR || color === null) {
         return;
       }
       context.fillStyle = color;
@@ -115,7 +115,7 @@
     },
 
     mergeFrames_ : function (frameA, frameB) {
-      var transparentColorInt = pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR);
+      var transparentColorInt = pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR);
       for (var i = 0, length = frameA.getWidth() * frameA.getHeight(); i < length; ++i) {
         if (frameB.pixels[i] != transparentColorInt && frameA.pixels[i] != frameB.pixels[i]) {
           frameA.pixels[i] = frameB.pixels[i];
@@ -144,7 +144,7 @@
       }
 
       imageFrame.forEachPixel(function (color, frameX, frameY) {
-        if (color != pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR)) {
+        if (color != pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR)) {
           frame.setPixel(x + frameX, y + frameY, color);
         }
       });

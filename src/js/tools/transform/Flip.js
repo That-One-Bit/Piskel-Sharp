@@ -6,7 +6,7 @@
     this.helpText = i18n.flipTransformToolDescriptorHorizAxis();
 
     this.tooltipDescriptors = [{key : 'alt', description : i18n.flipTransformToolVertAxis()}];
-    if (Constants.ENABLE_MULTIPLE_LAYERS) {
+    if (pskl.Immutables.ENABLE_MULTIPLE_LAYERS) {
       this.tooltipDescriptors.push({key : 'ctrl', description : i18n.flipTransformToolDescriptorApplyToAllLayers()});
     }
     this.tooltipDescriptors.push({key : 'shift', description : i18n.flipTransformToolDescriptorApplyToAllFrames()});

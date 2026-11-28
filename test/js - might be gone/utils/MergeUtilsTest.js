@@ -1,7 +1,7 @@
 describe("MergeUtils suite", function() {
   var B = '#000000';
   var R = '#ff0000';
-  var T = Constants.TRANSPARENT_COLOR;
+  var T = pskl.Immutables.TRANSPARENT_COLOR;
 
   var createPiskelFromGrid = function (grid, name) {
     var frame = pskl.model.Frame.fromPixelGrid(grid);

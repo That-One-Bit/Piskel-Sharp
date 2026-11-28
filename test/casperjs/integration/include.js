@@ -34,7 +34,7 @@ function isChecked(selector) {
 function setPiskelFromGrid(grid) {
   casper.evaluate(
     'function () {\
-      var B = "#0000FF", T = Constants.TRANSPARENT_COLOR;\
+      var B = "#0000FF", T = pskl.Immutables.TRANSPARENT_COLOR;\
       var R = "#FF0000", G = "#00FF00";\
       var grid = pskl.utils.FrameUtils.toFrameGrid(' + grid + ');\
       var frame = pskl.model.Frame.fromPixelGrid(grid);\
@@ -47,7 +47,7 @@ function setPiskelFromGrid(grid) {
 function piskelFrameEqualsGrid(grid, layer, frame) {
   return casper.evaluate(
     'function () {\
-      var B = "#0000FF", T = Constants.TRANSPARENT_COLOR;\
+      var B = "#0000FF", T = pskl.Immutables.TRANSPARENT_COLOR;\
       var R = "#FF0000", G = "#00FF00";\
       var piskel = pskl.app.piskelController.getPiskel();\
       var frame = piskel.getLayerAt(' + layer +').getFrameAt(' + frame + ');\

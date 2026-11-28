@@ -44,7 +44,7 @@
   flex-direction: column;
   position: relative;
 
-  /* Keep in sync with Constants.RIGHT_COLUMN_PADDING_LEFT */
+  /* Keep in sync with Immutables.RIGHT_COLUMN_PADDING_LEFT */
   padding-left: 10px;
   /* Add some padding for the absolutely positioned .cursor-coordinates */
   padding-bottom: 20px;

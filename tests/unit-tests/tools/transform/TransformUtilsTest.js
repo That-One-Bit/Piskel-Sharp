@@ -1,7 +1,7 @@
 describe("TransformUtils suite", function() {
   var A = '#000000';
   var B = '#ff0000';
-  var O = Constants.TRANSPARENT_COLOR;
+  var O = pskl.Immutables.TRANSPARENT_COLOR;
 
   var HORIZONTAL = pskl.tools.transform.TransformUtils.HORIZONTAL;
   var VERTICAL = pskl.tools.transform.TransformUtils.VERTICAL;

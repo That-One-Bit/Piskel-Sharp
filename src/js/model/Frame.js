@@ -57,7 +57,7 @@
       pixels = _emptyPixelGridCache[key];
     } else {
       pixels = _emptyPixelGridCache[key] = new Uint32Array(width * height);
-      var transparentColorInt = pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR);
+      var transparentColorInt = pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR);
       pixels.fill(transparentColorInt);
     }
 
@@ -113,7 +113,7 @@
       color = pskl.utils.colorToInt(color);
 
       if (p !== color) {
-        this.pixels[index] = color || pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR);
+        this.pixels[index] = color || pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR);
         this.version++;
       }
     }

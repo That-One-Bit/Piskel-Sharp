@@ -2,7 +2,7 @@
   var ns = $.namespace('pskl');
 
   var rawLocale = navigator.language || navigator.userLanguage
-  var formatLocale = rawLocale ? rawLocale.replace('-', '_').toLowerCase() : 'en_us';
+  var formatLocale = rawLocale ? rawLocale.replace('-', '_') : 'en_US';
 
   ns.UserSettings = {
     GRID_COLOR : 'GRID_COLOR',
@@ -30,39 +30,41 @@
     TRANSFORM_SHOW_MORE: 'TRANSFORM_SHOW_MORE',
     PREFERENCES_TAB: 'PREFERENCES_TAB',
     USER_LOCALE: 'USER_LOCALE',
+    USER_THEME: 'USER_THEME',
     KEY_TO_DEFAULT_VALUE_MAP_ : {
-      'GRID_COLOR' : Constants.TRANSPARENT_COLOR,
-      'GRID_ENABLED' : false,
-      'GRID_WIDTH' : 1,
-      'GRID_SPACING' : 1,
-      'IGNORE_ENABLED' : true,
-      'MAX_FPS' : 24,
-      'DEFAULT_SIZE' : {
-        width : Constants.DEFAULT.WIDTH,
-        height : Constants.DEFAULT.HEIGHT
+      'GRID_COLOR'        : pskl.Immutables.TRANSPARENT_COLOR,
+      'GRID_ENABLED'      : false,
+      'GRID_WIDTH'        : 1,
+      'GRID_SPACING'      : 1,
+      'IGNORE_ENABLED'    : true,
+      'MAX_FPS'           : 24,
+      'DEFAULT_SIZE'      : {
+        width           : pskl.Immutables.DEFAULT.WIDTH,
+        height          : pskl.Immutables.DEFAULT.HEIGHT
       },
       'CANVAS_BACKGROUND' : 'low-medium-dark-canvas-background',
-      'SELECTED_PALETTE' : Constants.CURRENT_COLORS_PALETTE_ID,
-      'SEAMLESS_OPACITY' : 0.30,
-      'SEAMLESS_MODE' : false,
-      'PREVIEW_SIZE' : 'original',
-      'ONION_SKIN' : false,
-      'LAYER_OPACITY' : 0.2,
-      'LAYER_PREVIEW' : true,
-      'EXPORT_SCALE' : 1,
-      'EXPORT_TAB' : 'gif',
+      'SELECTED_PALETTE'  : pskl.Immutables.CURRENT_COLORS_PALETTE_ID,
+      'SEAMLESS_OPACITY'  : 0.30,
+      'SEAMLESS_MODE'     : false,
+      'PREVIEW_SIZE'      : 'original',
+      'ONION_SKIN'        : false,
+      'LAYER_OPACITY'     : 0.2,
+      'LAYER_PREVIEW'     : true,
+      'EXPORT_SCALE'      : 1,
+      'EXPORT_TAB'        : 'gif',
       'EXPORT_GIF_REPEAT' : true,
-      'EXPORT_SVG_LOOP' : false,
-      'PEN_SIZE' : 1,
-      'RESIZE_SETTINGS': {
-        maintainRatio : true,
-        resizeContent : false,
-        origin : 'TOPLEFT'
+      'EXPORT_SVG_LOOP'   : false,
+      'PEN_SIZE'          : 1,
+      'RESIZE_SETTINGS'   : {
+        maintainRatio   : true,
+        resizeContent   : false,
+        origin          : 'CENTER'
       },
-      COLOR_FORMAT: 'hex',
-      TRANSFORM_SHOW_MORE: false,
-      PREFERENCES_TAB: 'misc',
-      'USER_LOCALE': formatLocale
+      COLOR_FORMAT        : 'hex',
+      TRANSFORM_SHOW_MORE : false,
+      PREFERENCES_TAB     : 'misc',
+      USER_LOCALE         : formatLocale,
+      USER_THEME          : 'original'
     },
 
     /**
@@ -71,7 +73,7 @@
     cache_ : {},
 
     /**
-     * Static method to access a user defined settings value ot its default
+     * Static method to access a user defined settings value to its default
      * value if not defined yet.
      */
     get : function (key) {

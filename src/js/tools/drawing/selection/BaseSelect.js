@@ -25,7 +25,7 @@
       {key : 'ctrl+c', description : i18n.baseSelectDrawingSelectionToolDescriptorDuplicateTheSelectedArea()},
       {key : 'shift', description : i18n.baseSelectDrawingSelectionToolDescriptorMoveTheContent()}
     ];
-    if (!Constants.ENABLE_MULTIPLE_LAYERS) {
+    if (!pskl.Immutables.ENABLE_MULTIPLE_LAYERS) {
       this.tooltipDescriptors[0] = {description : i18n.baseSelectDrawingSelectionToolDescriptorDragTheSelectionMaySwitchToOtherFrames()};
     }
     $.subscribe(Events.SELECTION_DISMISSED, this.onSelectionDismissed_.bind(this));
@@ -144,8 +144,8 @@
     var pixels = this.selection.pixels;
     for (var i = 0, l = pixels.length; i < l ; i++) {
       var pixel = pixels[i];
-      var hasColor = pixel.color && pixel.color !== Constants.TRANSPARENT_COLOR ;
-      var color = hasColor ? this.getTransparentVariant_(pixel.color) : Constants.SELECTION_TRANSPARENT_COLOR;
+      var hasColor = pixel.color && pixel.color !== pskl.Immutables.TRANSPARENT_COLOR ;
+      var color = hasColor ? this.getTransparentVariant_(pixel.color) : pskl.Mutables.SELECTION_TRANSPARENT_COLOR;
 
       overlay.setPixel(pixels[i].col, pixels[i].row, color);
     }

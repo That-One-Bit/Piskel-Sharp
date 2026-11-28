@@ -244,7 +244,7 @@
     pskl.UserSettings.set(pskl.UserSettings.LAYER_PREVIEW, showLayerPreview);
 
     if (showLayerPreview && currentLayerOpacity === 0) {
-      pskl.UserSettings.set(pskl.UserSettings.LAYER_OPACITY, Constants.DEFAULT.LAYER_OPACITY);
+      pskl.UserSettings.set(pskl.UserSettings.LAYER_OPACITY, pskl.Immutables.DEFAULT.LAYER_OPACITY);
     }
   };
 })();

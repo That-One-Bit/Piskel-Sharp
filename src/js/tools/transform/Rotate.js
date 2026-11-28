@@ -6,7 +6,7 @@
     this.helpText = i18n.rotateTransformTool();
 
     this.tooltipDescriptors = [{key : 'alt', description : i18n.rotateTransformToolDescriptorClockwiseRotation()}];
-    if (Constants.ENABLE_MULTIPLE_LAYERS) {
+    if (pskl.Immutables.ENABLE_MULTIPLE_LAYERS) {
       this.tooltipDescriptors.push({key : 'ctrl', description : i18n.rotateTransformToolDescriptorApplyToAllLayers()});
     }
     this.tooltipDescriptors.push({key : 'shift', description : i18n.rotateTransformToolDescriptorApplyToAllFrames()});

@@ -2,8 +2,8 @@
   var ns = $.namespace('pskl.service');
 
   ns.SelectedColorsService = function () {
-    this.primaryColor_ = Constants.DEFAULT_PEN_COLOR;
-    this.secondaryColor_ = Constants.TRANSPARENT_COLOR;
+    this.primaryColor_ = pskl.Immutables.DEFAULT_PEN_COLOR;
+    this.secondaryColor_ = pskl.Immutables.TRANSPARENT_COLOR;
   };
 
   ns.SelectedColorsService.prototype.init = function () {

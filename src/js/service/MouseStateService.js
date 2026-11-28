@@ -18,15 +18,15 @@
   };
 
   ns.MouseStateService.prototype.isLeftButtonPressed = function () {
-    return this.isMouseButtonPressed_(Constants.LEFT_BUTTON);
+    return this.isMouseButtonPressed_(pskl.Immutables.LEFT_BUTTON);
   };
 
   ns.MouseStateService.prototype.isRightButtonPressed = function () {
-    return this.isMouseButtonPressed_(Constants.RIGHT_BUTTON);
+    return this.isMouseButtonPressed_(pskl.Immutables.RIGHT_BUTTON);
   };
 
   ns.MouseStateService.prototype.isMiddleButtonPressed = function () {
-    return this.isMouseButtonPressed_(Constants.MIDDLE_BUTTON);
+    return this.isMouseButtonPressed_(pskl.Immutables.MIDDLE_BUTTON);
   };
 
   ns.MouseStateService.prototype.isMouseButtonPressed_ = function (mouseButton) {

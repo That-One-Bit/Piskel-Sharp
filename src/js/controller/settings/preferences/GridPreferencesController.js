@@ -2,7 +2,7 @@
   var ns = $.namespace('pskl.controller.settings.preferences');
 
   var colorsMap = {
-    'transparent': Constants.TRANSPARENT_COLOR,
+    'transparent': pskl.Immutables.TRANSPARENT_COLOR,
     'white': '#FFF1E8',
     'light-gray': '#C2C3C7',
     'dark-gray': '#5F574F',

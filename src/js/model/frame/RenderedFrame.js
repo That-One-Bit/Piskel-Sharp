@@ -37,13 +37,13 @@
     return this.height;
   };
 
-  ns.RenderedFrame.prototype.getPixels = Constants.ABSTRACT_FUNCTION;
-  ns.RenderedFrame.prototype.containsPixel = Constants.ABSTRACT_FUNCTION;
-  ns.RenderedFrame.prototype.isSameSize = Constants.ABSTRACT_FUNCTION;
-  ns.RenderedFrame.prototype.clone = Constants.ABSTRACT_FUNCTION;
-  ns.RenderedFrame.prototype.setPixels = Constants.ABSTRACT_FUNCTION;
-  ns.RenderedFrame.prototype.clear = Constants.ABSTRACT_FUNCTION;
-  ns.RenderedFrame.prototype.setPixel = Constants.ABSTRACT_FUNCTION;
-  ns.RenderedFrame.prototype.getPixel = Constants.ABSTRACT_FUNCTION;
-  ns.RenderedFrame.prototype.forEachPixel = Constants.ABSTRACT_FUNCTION;
+  ns.RenderedFrame.prototype.getPixels = pskl.Immutables.ABSTRACT_FUNCTION;
+  ns.RenderedFrame.prototype.containsPixel = pskl.Immutables.ABSTRACT_FUNCTION;
+  ns.RenderedFrame.prototype.isSameSize = pskl.Immutables.ABSTRACT_FUNCTION;
+  ns.RenderedFrame.prototype.clone = pskl.Immutables.ABSTRACT_FUNCTION;
+  ns.RenderedFrame.prototype.setPixels = pskl.Immutables.ABSTRACT_FUNCTION;
+  ns.RenderedFrame.prototype.clear = pskl.Immutables.ABSTRACT_FUNCTION;
+  ns.RenderedFrame.prototype.setPixel = pskl.Immutables.ABSTRACT_FUNCTION;
+  ns.RenderedFrame.prototype.getPixel = pskl.Immutables.ABSTRACT_FUNCTION;
+  ns.RenderedFrame.prototype.forEachPixel = pskl.Immutables.ABSTRACT_FUNCTION;
 })();

@@ -1,7 +1,7 @@
 /**
  * @provide pskl.tools.drawing.Eraser
  *
- * @require Constants
+ * @require pskl.Immutables
  * @require pskl.utils
  */
 (function() {
@@ -21,6 +21,6 @@
    * @override
    */
   ns.Eraser.prototype.getToolColor = function() {
-    return Constants.TRANSPARENT_COLOR;
+    return pskl.Immutables.TRANSPARENT_COLOR;
   };
 })();

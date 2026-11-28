@@ -1,7 +1,7 @@
 describe("Onion Skin Renderer test", function() {
   var BLACK = '#000000';
   var WHITE = '#ffffff';
-  var TRANS = Constants.TRANSPARENT_COLOR;
+  var TRANS = pskl.Immutables.TRANSPARENT_COLOR;
 
   beforeEach(function() {});
   afterEach(function() {});

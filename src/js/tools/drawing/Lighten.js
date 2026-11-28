@@ -1,7 +1,7 @@
 /**
  * @provide pskl.tools.drawing.Lighten
  *
- * @require Constants
+ * @require pskl.Immutables
  * @require pskl.utils
  */
 (function() {
@@ -43,12 +43,12 @@
     var overlayColor = overlay.getPixel(col, row);
     var frameColor = frame.getPixel(col, row);
 
-    var isPixelModified = overlayColor !== pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR);
+    var isPixelModified = overlayColor !== pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR);
     var pixelColor = isPixelModified ? overlayColor : frameColor;
 
-    var isTransparent = pixelColor === pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR);
+    var isTransparent = pixelColor === pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR);
     if (isTransparent) {
-      return Constants.TRANSPARENT_COLOR;
+      return pskl.Immutables.TRANSPARENT_COLOR;
     }
 
     var oncePerPixel = event.shiftKey;

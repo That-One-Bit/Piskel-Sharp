@@ -173,7 +173,7 @@
 
     this.isClicked = true;
 
-    if (event.button === Constants.MIDDLE_BUTTON) {
+    if (event.button === pskl.Immutables.MIDDLE_BUTTON) {
       this.dragHandler.startDrag(event.clientX, event.clientY);
     } else if (event.altKey && !this.currentToolBehavior.supportsAlt()) {
       this.currentToolBehavior.hideHighlightedPixel(this.overlayFrame);
@@ -205,7 +205,7 @@
     var currentTime = new Date().getTime();
     // Throttling of the mousemove event:
 
-    if ((currentTime - this.previousMousemoveTime) > Constants.MOUSEMOVE_THROTTLING) {
+    if ((currentTime - this.previousMousemoveTime) > pskl.Immutables.MOUSEMOVE_THROTTLING) {
       this.moveTool_(this._clientX, this._clientY, event);
       this.previousMousemoveTime = currentTime;
     }

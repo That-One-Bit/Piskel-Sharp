@@ -57,7 +57,7 @@
         if (clone.containsPixel(x, y)) {
           frame.setPixel(_x, _y, clone.getPixel(x, y));
         } else {
-          frame.setPixel(_x, _y, Constants.TRANSPARENT_COLOR);
+          frame.setPixel(_x, _y, pskl.Immutables.TRANSPARENT_COLOR);
         }
       });
 
@@ -70,7 +70,7 @@
       var maxx = 0;
       var maxy = 0;
 
-      var transparentColorInt = pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR);
+      var transparentColorInt = pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR);
 
       frames.forEach(function (frame) {
         frame.forEachPixel(function (color, x, y) {
@@ -103,7 +103,7 @@
         if (clone.containsPixel(x, y)) {
           frame.setPixel(_x, _y, clone.getPixel(x, y));
         } else {
-          frame.setPixel(_x, _y, Constants.TRANSPARENT_COLOR);
+          frame.setPixel(_x, _y, pskl.Immutables.TRANSPARENT_COLOR);
         }
       });
     },

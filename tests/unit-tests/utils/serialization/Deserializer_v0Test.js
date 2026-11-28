@@ -1,7 +1,7 @@
 describe("Deserializer v0 test", function() {
 
   var black = '#000000';
-  var transparent = Constants.TRANSPARENT_COLOR;
+  var transparent = pskl.Immutables.TRANSPARENT_COLOR;
   var data = [
     [
         ["#000000", "TRANSPARENT"],

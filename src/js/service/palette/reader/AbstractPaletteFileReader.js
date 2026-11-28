@@ -8,7 +8,7 @@
     this.colorLineRegexp = colorLineRegexp;
   };
 
-  ns.AbstractPaletteFileReader.prototype.extractColorFromLine = Constants.ABSTRACT_FUNCTION;
+  ns.AbstractPaletteFileReader.prototype.extractColorFromLine = pskl.Immutables.ABSTRACT_FUNCTION;
 
   ns.AbstractPaletteFileReader.prototype.read = function () {
     pskl.utils.FileUtils.readFile(this.file, this.onFileLoaded_.bind(this));

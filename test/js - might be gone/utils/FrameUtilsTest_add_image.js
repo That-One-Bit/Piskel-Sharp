@@ -1,7 +1,7 @@
 describe("FrameUtils addImageToFrame tests", function() {
   var black = '#000000';
   var red = '#ff0000';
-  var transparent = Constants.TRANSPARENT_COLOR;
+  var transparent = pskl.Immutables.TRANSPARENT_COLOR;
   var B = black, R = red, T = transparent;
 
   // shortcuts

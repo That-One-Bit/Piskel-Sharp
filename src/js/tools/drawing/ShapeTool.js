@@ -47,8 +47,8 @@
 
     overlay.clear();
     var color = this.getToolColor();
-    if (color == Constants.TRANSPARENT_COLOR) {
-      color = Constants.SELECTION_TRANSPARENT_COLOR;
+    if (color == pskl.Immutables.TRANSPARENT_COLOR) {
+      color = pskl.Mutables.SELECTION_TRANSPARENT_COLOR;
     }
 
     // draw in overlay
@@ -128,6 +128,6 @@
     };
   };
 
-  ns.ShapeTool.prototype.draw = Constants.ABSTRACT_FUNCTION;
+  ns.ShapeTool.prototype.draw = pskl.Immutables.ABSTRACT_FUNCTION;
 
 })();

@@ -61,7 +61,7 @@
         if (reference.containsPixel(x, y)) {
           color = reference.getPixel(x, y);
         } else {
-          color = Constants.TRANSPARENT_COLOR;
+          color = pskl.Immutables.TRANSPARENT_COLOR;
         }
         frame.setPixel(col, row, color);
       }

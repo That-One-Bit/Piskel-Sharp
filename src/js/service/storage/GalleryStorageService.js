@@ -23,7 +23,7 @@
       framesheet_as_png : pskl.app.getFramesheetAsPng()
     };
 
-    if (serialized.length > Constants.APPENGINE_SAVE_LIMIT) {
+    if (serialized.length > pskl.Immutables.APPENGINE_SAVE_LIMIT) {
       deferred.reject('This sprite is too big to be saved on the gallery. Try saving it as a .piskel file.');
     }
 
@@ -39,7 +39,7 @@
       deferred.reject(this.getErrorMessage_(response));
     };
 
-    pskl.utils.Xhr.post(Constants.APPENGINE_SAVE_URL, data, successCallback, errorCallback.bind(this));
+    pskl.utils.Xhr.post(pskl.Immutables.APPENGINE_SAVE_URL, data, successCallback, errorCallback.bind(this));
 
     return deferred.promise;
   };

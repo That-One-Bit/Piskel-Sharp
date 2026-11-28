@@ -14,8 +14,8 @@
 
   ns.FrameColors.prototype.process = function () {
     this.worker.postMessage([
-      pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR),
-      Constants.MAX_WORKER_COLORS, this.pixels
+      pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR),
+      pskl.Immutables.MAX_WORKER_COLORS, this.pixels
     ]);
   };
 

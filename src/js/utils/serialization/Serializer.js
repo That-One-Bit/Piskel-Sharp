@@ -23,7 +23,7 @@
       });
 
       return JSON.stringify({
-        modelVersion : Constants.MODEL_VERSION,
+        modelVersion : pskl.Immutables.MODEL_VERSION,
         piskel : {
           name : piskel.getDescriptor().name,
           description : piskel.getDescriptor().description,

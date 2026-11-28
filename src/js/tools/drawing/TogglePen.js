@@ -64,7 +64,7 @@
   ns.TogglePen.prototype.draw = function(color, col, row, frame, overlay) {
 
     overlay.setPixel(col, row, this.activeColor);
-    if (this.activeColor === Constants.TRANSPARENT_COLOR) {
+    if (this.activeColor === pskl.Immutables.TRANSPARENT_COLOR) {
       frame.setPixel(col, row, this.activeColor);
     }
     this.pixels.push({

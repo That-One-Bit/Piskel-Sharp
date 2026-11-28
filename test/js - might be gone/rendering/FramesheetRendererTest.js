@@ -1,7 +1,7 @@
 describe("Framesheet Renderer test", function() {
   var B = '#000000';
   var W = '#ffffff';
-  var T = Constants.TRANSPARENT_COLOR;
+  var T = pskl.Immutables.TRANSPARENT_COLOR;
 
   var toFrameGrid = test.testutils.toFrameGrid;
   var frameEqualsGrid = test.testutils.frameEqualsGrid;

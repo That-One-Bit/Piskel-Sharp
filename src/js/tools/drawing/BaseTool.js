@@ -17,7 +17,7 @@
 
   ns.BaseTool.prototype.moveToolAt = function (col, row, frame, overlay, event) {};
 
-  ns.BaseTool.prototype.replay = Constants.ABSTRACT_FUNCTION;
+  ns.BaseTool.prototype.replay = pskl.Immutables.ABSTRACT_FUNCTION;
 
   ns.BaseTool.prototype.supportsDynamicPenSize = function() {
     return false;
@@ -61,14 +61,14 @@
 
   ns.BaseTool.prototype.getHighlightColor_ = function (frameColor) {
     if (!frameColor) {
-      return Constants.TOOL_HIGHLIGHT_COLOR_DARK;
+      return pskl.Mutables.TOOL_HIGHLIGHT_COLOR_DARK;
     }
 
     var luminance = window.tinycolor(frameColor).toHsl().l;
     if (luminance > 0.5) {
-      return Constants.TOOL_HIGHLIGHT_COLOR_DARK;
+      return pskl.Mutables.TOOL_HIGHLIGHT_COLOR_DARK;
     } else {
-      return Constants.TOOL_HIGHLIGHT_COLOR_LIGHT;
+      return pskl.Mutables.TOOL_HIGHLIGHT_COLOR_LIGHT;
     }
   };
 

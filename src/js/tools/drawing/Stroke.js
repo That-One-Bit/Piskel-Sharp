@@ -50,14 +50,14 @@
     var penSize = pskl.app.penSizeService.getPenSize();
     var isStraight = event.shiftKey;
     var color = this.getToolColor();
-    if (color == Constants.TRANSPARENT_COLOR) {
+    if (color == pskl.Immutables.TRANSPARENT_COLOR) {
       // When mousemoving the stroke tool, we draw in the canvas overlay above the drawing canvas.
       // If the stroke color is transparent, we won't be
       // able to see it during the movement.
       // We set it to a semi-opaque white during the tool mousemove allowing to see colors below the stroke.
       // When the stroke tool will be released, It will draw a transparent stroke,
       // eg deleting the equivalent of a stroke.
-      color = Constants.SELECTION_TRANSPARENT_COLOR;
+      color = pskl.Mutables.SELECTION_TRANSPARENT_COLOR;
     }
 
     this.draw_(col, row, color, overlay, penSize, isStraight);

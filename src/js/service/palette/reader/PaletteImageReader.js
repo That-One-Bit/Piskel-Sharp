@@ -30,7 +30,7 @@
 
     var colors = Object.keys(colorsMap);
 
-    if (colors.length > Constants.MAX_PALETTE_COLORS) {
+    if (colors.length > pskl.Immutables.MAX_PALETTE_COLORS) {
       this.onError('Too many colors : ' + colors.length);
     } else {
       var uuid = pskl.utils.Uuid.generate();

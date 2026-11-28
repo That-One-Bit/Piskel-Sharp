@@ -2,7 +2,7 @@ describe("LayerUtils test", function() {
 
   var B = '#000000';
   var R = '#ff0000';
-  var T = Constants.TRANSPARENT_COLOR;
+  var T = pskl.Immutables.TRANSPARENT_COLOR;
   var frameEqualsGrid = test.testutils.frameEqualsGrid;
   var imageEqualsGrid = test.testutils.imageEqualsGrid;
 

@@ -1,6 +1,6 @@
 describe("Deserializer v1 test", function() {
   var B = '#000000';
-  var T = Constants.TRANSPARENT_COLOR;
+  var T = pskl.Immutables.TRANSPARENT_COLOR;
   var data = {
     "modelVersion": 1,
     "piskel": {

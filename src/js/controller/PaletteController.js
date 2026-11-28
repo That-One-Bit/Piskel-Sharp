@@ -34,14 +34,14 @@
 
     // Initialize colorpickers:
     var colorPicker = $('#color-picker');
-    colorPicker.spectrum($.extend({color: Constants.DEFAULT_PEN_COLOR}, spectrumCfg));
+    colorPicker.spectrum($.extend({color: pskl.Immutables.DEFAULT_PEN_COLOR}, spectrumCfg));
     colorPicker.change({isPrimary : true}, this.onPickerChange_.bind(this));
-    this.setTitleOnPicker_(Constants.DEFAULT_PEN_COLOR, colorPicker.get(0));
+    this.setTitleOnPicker_(pskl.Immutables.DEFAULT_PEN_COLOR, colorPicker.get(0));
 
     var secondaryColorPicker = $('#secondary-color-picker');
-    secondaryColorPicker.spectrum($.extend({color: Constants.TRANSPARENT_COLOR}, spectrumCfg));
+    secondaryColorPicker.spectrum($.extend({color: pskl.Immutables.TRANSPARENT_COLOR}, spectrumCfg));
     secondaryColorPicker.change({isPrimary : false}, this.onPickerChange_.bind(this));
-    this.setTitleOnPicker_(Constants.TRANSPARENT_COLOR, secondaryColorPicker.get(0));
+    this.setTitleOnPicker_(pskl.Immutables.TRANSPARENT_COLOR, secondaryColorPicker.get(0));
 
     var swapColorsIcon = document.querySelector('.swap-colors-button');
     swapColorsIcon.addEventListener('click', this.swapColors.bind(this));
@@ -54,7 +54,7 @@
     var inputPicker = evt.target;
     var color = inputPicker.value;
 
-    if (color != Constants.TRANSPARENT_COLOR) {
+    if (color != pskl.Immutables.TRANSPARENT_COLOR) {
       // Unless the color is TRANSPARENT_COLOR, format it to hexstring, as
       // expected by the rest of the application.
       color = window.tinycolor(color).toHexString();
@@ -95,8 +95,8 @@
   };
 
   ns.PaletteController.prototype.resetColors = function () {
-    this.setPrimaryColor_(Constants.DEFAULT_PEN_COLOR);
-    this.setSecondaryColor_(Constants.TRANSPARENT_COLOR);
+    this.setPrimaryColor_(pskl.Immutables.DEFAULT_PEN_COLOR);
+    this.setSecondaryColor_(pskl.Immutables.TRANSPARENT_COLOR);
   };
 
   /**
@@ -104,7 +104,7 @@
    */
   ns.PaletteController.prototype.updateColorPicker_ = function (color, colorPicker) {
     var jqueryColorPicker = $(colorPicker);
-    if (color == Constants.TRANSPARENT_COLOR) {
+    if (color == pskl.Immutables.TRANSPARENT_COLOR) {
       // We can set the current palette color to transparent.
       // You can then combine this transparent color with an advanced
       // tool for customized deletions.
@@ -114,8 +114,8 @@
       // The colorpicker can't be set to a transparent state.
       // We set its background to white and insert the
       // string "TRANSPARENT" to mimic this state:
-      jqueryColorPicker.spectrum('set', Constants.TRANSPARENT_COLOR);
-      colorPicker.value = Constants.TRANSPARENT_COLOR;
+      jqueryColorPicker.spectrum('set', pskl.Immutables.TRANSPARENT_COLOR);
+      colorPicker.value = pskl.Immutables.TRANSPARENT_COLOR;
     } else {
       jqueryColorPicker.spectrum('set', color);
     }

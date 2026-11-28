@@ -126,7 +126,7 @@
       /* META */
       /********/
       // Piskel meta
-      arr16[0] = Constants.MODEL_VERSION;
+      arr16[0] = pskl.Immutables.MODEL_VERSION;
       arr16[1] = width;
       arr16[2] = height;
       arr16[3] = pskl.app.piskelController.getFPS();

@@ -1,5 +1,6 @@
 /**
- * @require Constants
+ * @require Immutables
+ * @require Mutables
  * @require Events
  */
 (function () {
@@ -14,7 +15,7 @@
       /**
         * Piskel Sharp supports Internalization(i18n) by providing translations of its UI elements.
         *
-        * The available strings are in `src/js/locales.js` directory and each locale has its own file.
+        * The available strings are in `src/js/locales.js` file, with each list having every item needed at time.
         * For example: `en_us` where `en` is English and `us` is United States
         * Note that `en_us` should contain all available strings because this is the locale other
         * languages will fallback to if a translation from English doesn't exist.
@@ -32,8 +33,6 @@
         * Now when the user hovers over the Pen tool, they will see the translation based on the locale
         * The i18n object is passed in the Controllers that have text to translate. For example ToolController takes in the
         * i18n object so that it can be used in all the Tools like Stroke and Pen Tool
-        *
-        * To see how each key becomes a function look at the tasks/build-i18n.js file where we use the MessageFormat API
         * 
         * Piskel Sharp has added a new switchLocale() function that
         * can be called from either the console or the dropdown in the
@@ -46,6 +45,25 @@
       }
       var i18n = window.piskel_locales[window.piskel_locale];
       console.log("UserSettings Locale: ", pskl.UserSettings.get(pskl.UserSettings.USER_LOCALE));
+
+      /**
+        * Piskel Sharp also supports themes via CSS properties.
+        * 
+        * Every theme is available in `src/css/themes.css` as different styles.
+        * The name of the theme is appended to both the HTML and BODY elements.
+        * 
+        * To switch themes via the console, just set the UserSettings $USER_THEME variable.
+        * `pskl.UserSettings.$(VARNAME) = $VALUE`
+        * 
+        * The default value is 'original' for Piskel Sharp.
+        * 'piskel' is also available.
+      */
+
+      if (pskl.UserSettings.USER_THEME === undefined) {
+        pskl.UserSettings.USER_THEME = pskl.UserSettings.get(pskl.UserSettings.USER_THEME)
+      }
+
+      console.log("UserSettings Theme: ", pskl.UserSettings.get(pskl.UserSettings.USER_THEME));
 
       /**
        * When started from APP Engine, appEngineToken_ (Boolean) should be set on window.pskl
@@ -62,8 +80,8 @@
       this.inputService.init();
 
       var size = pskl.UserSettings.get(pskl.UserSettings.DEFAULT_SIZE);
-      var fps = Constants.DEFAULT.FPS;
-      var descriptor = new pskl.model.piskel.Descriptor('New Piskel', 'The base piskel, made when loading piskel.');
+      var fps = pskl.Immutables.DEFAULT.FPS;
+      var descriptor = new pskl.model.piskel.Descriptor('New Piskel', 'A blank slate, made when loading piskel sharp.');
       var piskel = new pskl.model.Piskel(size.width, size.height, fps, descriptor);
 
       var layer = new pskl.model.Layer('Layer 1');
@@ -316,7 +334,6 @@
       this.toolController = new pskl.controller.ToolController(i18n);
 
       this.toolController.init();
-      // this.transformationsController.init();
       this.framesListController.switchLocale_(i18n);
       
       // Don't forget to add an sL_ function to each drawer controller
@@ -324,6 +341,10 @@
       this.initTooltips_();
 
       // Add USER_LOCALE saving to Misc. Pref C before release
+    },
+
+    switchTheme : function switchTheme(theme) {
+      pskl.UserSettings.set(pskl.UserSettings.USER_THEME, theme);
     }
   };
 })();

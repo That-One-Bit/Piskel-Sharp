@@ -67,7 +67,7 @@
     var pixels = this.currentSelection.pixels;
     var currentFrame = this.piskelController.getCurrentFrame();
     for (var i = 0, l = pixels.length ; i < l ; i++) {
-      currentFrame.setPixel(pixels[i].col, pixels[i].row, Constants.TRANSPARENT_COLOR);
+      currentFrame.setPixel(pixels[i].col, pixels[i].row, pskl.Immutables.TRANSPARENT_COLOR);
     }
 
     $.publish(Events.PISKEL_SAVE_STATE, {
@@ -185,14 +185,14 @@
       this.pastePixels_(frame, replayData.pixels);
     } else if (replayData.type === SELECTION_REPLAY.ERASE) {
       replayData.pixels.forEach(function (pixel) {
-        frame.setPixel(pixel.col, pixel.row, Constants.TRANSPARENT_COLOR);
+        frame.setPixel(pixel.col, pixel.row, pskl.Immutables.TRANSPARENT_COLOR);
       });
     }
   };
 
   ns.SelectionManager.prototype.pastePixels_ = function(frame, pixels) {
     pixels.forEach(function (pixel) {
-      if (pixel.color === Constants.TRANSPARENT_COLOR || pixel.color === null) {
+      if (pixel.color === pskl.Immutables.TRANSPARENT_COLOR || pixel.color === null) {
         return;
       }
       frame.setPixel(pixel.col, pixel.row, pixel.color);

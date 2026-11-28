@@ -1,7 +1,7 @@
 (function () {
   var ns = $.namespace('pskl.controller.settings.exportimage');
 
-  // BMP format constants for 32-bit BGRA export
+  // BMP format pskl.Immutables for 32-bit BGRA export
   var BMP_FILE_HEADER_SIZE = 14;
   var BMP_V4_HEADER_SIZE = 108;
   var BMP_HEADER_TOTAL = BMP_FILE_HEADER_SIZE + BMP_V4_HEADER_SIZE;

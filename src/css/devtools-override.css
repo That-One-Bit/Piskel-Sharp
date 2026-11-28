@@ -19,7 +19,7 @@
     font-size: 15px;
     font-family: monospace;
     letter-spacing: -0.5px;
-    border-color: var(--sharp-light-gold);
+    border-color: var(--light-main);
     border-radius:2px;
     justify-content: center;
     display: grid;

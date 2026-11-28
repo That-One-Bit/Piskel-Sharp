@@ -95,8 +95,8 @@
       colors = palette.getColors();
     }
 
-    if (colors.length > Constants.MAX_PALETTE_COLORS) {
-      colors = colors.slice(0, Constants.MAX_PALETTE_COLORS);
+    if (colors.length > pskl.Immutables.MAX_PALETTE_COLORS) {
+      colors = colors.slice(0, pskl.Immutables.MAX_PALETTE_COLORS);
     }
 
     return colors;
@@ -179,9 +179,9 @@
     var color = target.dataset.color;
 
     if (color) {
-      if (event.button == Constants.LEFT_BUTTON) {
+      if (event.button == pskl.Immutables.LEFT_BUTTON) {
         $.publish(Events.SELECT_PRIMARY_COLOR, [color]);
-      } else if (event.button == Constants.RIGHT_BUTTON) {
+      } else if (event.button == pskl.Immutables.RIGHT_BUTTON) {
         $.publish(Events.SELECT_SECONDARY_COLOR, [color]);
       }
     }

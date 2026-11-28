@@ -63,7 +63,7 @@ if (!Uint32Array.prototype.fill) {
 /**
  * @provide pskl.utils
  *
- * @require Constants
+ * @require pskl.Immutables
  */
 (function() { // namespace: pskl.utils
 

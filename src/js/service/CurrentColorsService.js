@@ -40,7 +40,7 @@
     var paletteId = pskl.UserSettings.get(pskl.UserSettings.SELECTED_PALETTE);
     var palette = this.paletteService.getPaletteById(paletteId);
 
-    return palette.id === Constants.CURRENT_COLORS_PALETTE_ID;
+    return palette.id === pskl.Immutables.CURRENT_COLORS_PALETTE_ID;
   };
 
   ns.CurrentColorsService.prototype.loadColorsFromCache_ = function () {
@@ -91,7 +91,7 @@
           });
         });
         // Remove transparent color from used colors
-        delete colors[pskl.utils.colorToInt(Constants.TRANSPARENT_COLOR)];
+        delete colors[pskl.utils.colorToInt(pskl.Immutables.TRANSPARENT_COLOR)];
 
         var hexColors = Object.keys(colors).map(function (color) {
           return pskl.utils.intToHex(color);
@@ -104,7 +104,7 @@
     var paletteId = pskl.UserSettings.get(pskl.UserSettings.SELECTED_PALETTE);
     var palette = this.paletteService.getPaletteById(paletteId);
 
-    return palette && palette.id === Constants.CURRENT_COLORS_PALETTE_ID;
+    return palette && palette.id === pskl.Immutables.CURRENT_COLORS_PALETTE_ID;
   };
 
   ns.CurrentColorsService.prototype.loadColorsFromCache_ = function () {

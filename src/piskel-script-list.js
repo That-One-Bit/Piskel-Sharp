@@ -7,12 +7,16 @@
   "js/lib/pubsub.js",
   "js/lib/bootstrap/bootstrap.js",
 
+
+  // Core Lib
+  "js/utils/core.js",
+
   // Application wide configuration
-  "js/Constants.js",
+  "js/Mutables.js",
+  "js/Immutables.js",
   "js/Events.js",
 
   // Libraries
-  "js/utils/core.js",
   "js/utils/UserAgent.js",
   "js/utils/Array.js",
   "js/utils/Base64.js",

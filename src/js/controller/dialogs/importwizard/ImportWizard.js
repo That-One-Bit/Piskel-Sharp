@@ -152,7 +152,7 @@
 
     if (mode === ns.steps.SelectMode.MODES.REPLACE) {
       // Replace the current piskel and close the dialog.
-      if (ignoreEnabled || window.confirm(Constants.CONFIRM_OVERWRITE)) {
+      if (ignoreEnabled || window.confirm(pskl.Immutables.CONFIRM_OVERWRITE)) {
         this.piskelController.setPiskel(piskel);
         this.closeDialog();
       }

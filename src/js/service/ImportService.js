@@ -42,7 +42,7 @@
    *        as single argument.
    */
   ns.ImportService.prototype.newPiskelFromImage = function (image, options, onComplete) {
-    onComplete = onComplete || Constants.EMPTY_FUNCTION;
+    onComplete = onComplete || pskl.Immutables.EMPTY_FUNCTION;
     var importType = options.importType;
     var name = options.name;
     var smoothing = options.smoothing;
@@ -121,7 +121,7 @@
     var frames = this.createFramesFromImages_(images, frameSizeX, frameSizeY, smoothing);
     var layer = pskl.model.Layer.fromFrames('Layer 1', frames);
     var descriptor = new pskl.model.piskel.Descriptor(name, '');
-    return pskl.model.Piskel.fromLayers([layer], Constants.DEFAULT.FPS, descriptor);
+    return pskl.model.Piskel.fromLayers([layer], pskl.Immutables.DEFAULT.FPS, descriptor);
   };
 
   /**

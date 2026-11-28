@@ -17,13 +17,13 @@
 
     var protocol = pskl.utils.Environment.isHttps() ? 'https' : 'http';
     var wrappedSuccess = function (response) {
-      var getUrl = pskl.utils.Template.replace(Constants.IMAGE_SERVICE_GET_URL, {
+      var getUrl = pskl.utils.Template.replace(pskl.Immutables.IMAGE_SERVICE_GET_URL, {
         protocol: protocol
       });
       success(getUrl + response.responseText);
     };
 
-    var uploadUrl = pskl.utils.Template.replace(Constants.IMAGE_SERVICE_UPLOAD_URL, {
+    var uploadUrl = pskl.utils.Template.replace(pskl.Immutables.IMAGE_SERVICE_UPLOAD_URL, {
       protocol: protocol
     });
     pskl.utils.Xhr.post(uploadUrl, data, wrappedSuccess, error);

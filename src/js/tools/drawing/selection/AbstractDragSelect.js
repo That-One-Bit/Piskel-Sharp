@@ -20,7 +20,7 @@
     } else {
       this.hasSelection = true;
       this.onDragSelectStart_(col, row);
-      overlay.setPixel(col, row, this.getTransparentVariant_(Constants.SELECTION_TRANSPARENT_COLOR));
+      overlay.setPixel(col, row, this.getTransparentVariant_(pskl.Mutables.SELECTION_TRANSPARENT_COLOR));
     }
   };
 
@@ -47,7 +47,7 @@
   ns.AbstractDragSelect.prototype.startDragSelection_ = function (col, row, overlay) {
     this.hasSelection = true;
     this.onDragSelectStart_(col, row);
-    overlay.setPixel(col, row, this.getTransparentVariant_(Constants.SELECTION_TRANSPARENT_COLOR));
+    overlay.setPixel(col, row, this.getTransparentVariant_(pskl.Mutables.SELECTION_TRANSPARENT_COLOR));
   };
 
   /** @protected */
