@@ -4,7 +4,7 @@
   width: 46px;
   height: 46px;
   margin: 1px;
-  background-color: #000;
+  background-color: var(--tool-inactive);
 }
 
 .tool-icon.selected {

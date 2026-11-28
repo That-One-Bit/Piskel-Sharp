@@ -1,7 +1,7 @@
 // This list is used both by the grunt build and index.html (in debug mode)
 
 (typeof exports != "undefined" ? exports : pskl_exports).styles = [
-  "css/variables.css",
+  "css/themes.css",
   "css/body, webkit, range.css",
   "css/checkbox, tooltip.css",
   "css/animations.css",

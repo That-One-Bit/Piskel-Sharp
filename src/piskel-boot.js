@@ -6,7 +6,7 @@
   var version = '@@version';
   var versionHasNotBeenReplaced = version.indexOf('@@') === 0;
   if (versionHasNotBeenReplaced)  {
-    version = '';
+    version = 'Not Set';
   }
 
   if (!window.piskelReadyCallbacks) {

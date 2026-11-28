@@ -36,7 +36,7 @@
 }
 
 .background-picker.selected {
-  border-color: var(--sharp-light-red);
+  border-color: var(--light-secondary);
 }
 
 .settings-opacity-input {
@@ -54,7 +54,7 @@
   display: inline-block;
   line-height: 30px;
   width: 40px;
-  border: 2px solid var(--sharp-light-red);
+  border: 2px solid var(--light-secondary);
   box-sizing: border-box;
   border-radius: 5px;
   text-align: center;
@@ -111,7 +111,7 @@
   margin: 5px 5px 0 5px;
   background-color: black;
   color: #fff;
-  border-color: var(--sharp-light-red);
+  border-color: var(--light-secondary);
   
 }
 
@@ -137,7 +137,7 @@
 }
 
 .grid-colors-item.selected {
-  border-color: var(--sharp-light-gold);
+  border-color: var(--light-main);
 }
 
 .settings-section-preferences > .settings-title {

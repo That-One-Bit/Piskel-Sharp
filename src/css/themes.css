@@ -1,0 +1,31 @@
+html.original, body.original {
+  --light-main: #ffd700;
+  --main: #b49700;
+  --dark-main-a: #c28f00;
+  --dark-main-b: #764c00;
+  --light-secondary: #af0000;
+  --dark-secondary: #5c0000;
+  --dark-highlight: #0d0a06;
+  --secondary-highlight: #e89100;
+  --highlight-color: var(--light-main);
+
+  --slider-display: 3px solid var(--light-secondary);
+  --select: 3px solid var(--light-secondary);
+  --tool-inactive: #050300;
+}
+
+html.piskel, body.piskel {
+  --light-main: #ffd700;
+  --main: #b49700;
+  --dark-main-a: #252525;
+  --dark-main-b: #764c00;
+  --light-secondary: #af0000;
+  --dark-secondary: #5c0000;
+  --dark-highlight: #0d0a06;
+  --secondary-highlight: #e89100;
+  --highlight-color: var(--light-main);
+
+  --slider-display: 3px solid var(--light-secondary);
+  --select: 3px solid var(--light-secondary);
+  --tool-inactive: #3a3a3a;
+}

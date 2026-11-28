@@ -122,7 +122,7 @@
   background-color: #000;
   color: #ffffff;
   padding: 4px 8px;
-  border: 2px solid var(--sharp-light-red);
+  border: 2px solid var(--light-secondary);
   border-radius: 4px;
   cursor: pointer;
   user-select: none;
@@ -144,7 +144,7 @@
   padding: 0;
   list-style: none;
   background-color: #000;
-  border: 2px solid var(--sharp-dark-red);
+  border: 2px solid var(--dark-secondary);
   border-radius: 4px;
   box-sizing: border-box;
   z-index: 10;

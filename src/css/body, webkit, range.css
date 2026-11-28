@@ -31,12 +31,12 @@ input[type="submit"] {
 /* IE11 applies a big default margin for range inputs */
 input[type="range"] {
   padding: 0;
-  accent-color: var(--sharp-dark-red);
+  accent-color: var(--dark-secondary);
 }
 
 input[type="range"]:hover {
   padding: 0;
-  accent-color: var(--sharp-light-red);
+  accent-color: var(--light-secondary);
 }
 
 /* Force apparition of scrollbars on leopard */
@@ -56,5 +56,5 @@ input[type="range"]:hover {
 }
 
 a, a:visited {
-  color: var(--sharp-black);
+  color: var(--dark-highlight);
 }

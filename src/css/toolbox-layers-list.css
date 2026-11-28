@@ -35,7 +35,7 @@
 
 .layers-toggle-preview-enabled,
 .layers-toggle-preview-enabled:hover {
-  color : var(--sharp-light-gold);
+  color : var(--light-main);
 }
 
 /**
@@ -94,5 +94,5 @@
 .current-layer-item,
 .current-layer-item:hover {
   background : #000000;
-  color: var(--sharp-light-gold);
+  color: var(--light-main);
 }

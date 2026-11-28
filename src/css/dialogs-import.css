@@ -81,7 +81,7 @@
 .import-section-preview {
   position: absolute;
   display: inline-block;
-  border: 1px dashed var(--sharp-light-gold);
+  border: 1px dashed var(--light-main);
   border-radius: 3px;
   margin-left: 50%;
   top: 10px;

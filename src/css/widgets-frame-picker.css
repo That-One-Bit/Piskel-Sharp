@@ -5,7 +5,7 @@
 .frame-picker-wrapper {
   width: 150px;
   height: 150px;
-  border: 3px solid var(--sharp-orange);
+  border: 3px solid var(--secondary-highlight);
   border-radius: 3px;
 }
 
