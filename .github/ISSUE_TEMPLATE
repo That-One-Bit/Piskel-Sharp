@@ -1,19 +1,22 @@
-Bug description
-
-(this template is intended for bug reports, erase it when requesting features/enhancements)
-
+Bug Description
+<!-- this template is intended for bug reports, you can remove it for features/enhancements !-->
 ### Steps to reproduce the bug
-1. go to piskelapp.com
-2. select a tool
+1. Open Piskel Sharp
+2. Select a tool
 3. ...
 
 ### Environment details
-* operating system:
-* browser (or offline application version):
+<!-- If using linux, specify what distribution !-->
+* Operating system:
 
-### Sprite details
-* number of frames:
-* sprite resolution:
-* session duration:
+<!-- Click into the settings tab to see your version !-->
+* Browser (or offline application version):
 
-Feel free to include a screenshot of the bug, a .piskel file of the sprite or anything else that can help us investigate.
+### Editor details
+* Number of frames:
+* Sprite resolution:
+* Session duration:
+* Session Language:
+* Session Theme:
+
+Feel free to include a screenshot of the bug, a .piskel file of the sprite or anything else that can help us investigate. This includes logs from the DevTools console.

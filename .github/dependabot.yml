@@ -1,10 +1,11 @@
 version: 2
 updates:
   - package-ecosystem: "npm"
-    directory: "."
+    directory: "/"
     schedule:
-      interval: "weekly"
-    target-branch: "dev-1047"
+      interval: "cron"
+      cronjob: "15 3 1 */3 *"
+    target-branch: "main"
     versioning-strategy: increase
     groups:
       npm:
@@ -13,8 +14,9 @@ updates:
   - package-ecosystem: "github-actions"
     directory: ".github/workflows"
     schedule:
-      interval: "weekly"
-    target-branch: "dev-1047"
+      interval: "cron"
+      cronjob: "15 3 1 */3 *"
+    target-branch: "main"
     groups:
       gha:
         patterns:
