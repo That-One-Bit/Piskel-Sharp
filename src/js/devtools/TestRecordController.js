@@ -47,11 +47,26 @@
     closeInput.innerHTML = 'Close Suite';
     closeInput.addEventListener('click', this.closeSuiteInput_.bind(this));
 
+    var debugScripts = (pskl.data.debug && pskl.data.debug.scripts) || [];
+    var extraInputs = debugScripts.map(function (entry) {
+      var button = document.createElement('button');
+      button.classList.add('dev-button');
+      button.title = 'Run debug script: ' + entry.title;
+      button.textContent = entry.title;
+      button.addEventListener('click', function () {
+        entry.script();
+      });
+      return button;
+    });
+
     this.container = container;
     this.fileInput = this.container.appendChild(fileInput);
     this.loadInput = this.container.appendChild(loadInput);
     this.startInput = this.container.appendChild(startInput);
     this.stopInput = this.container.appendChild(stopInput);
+    this.extraInputs = extraInputs.map(function (button) {
+      return this.container.appendChild(button);
+    }, this);
     this.closeInput = this.container.appendChild(closeInput);
   };
 
