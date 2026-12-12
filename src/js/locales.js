@@ -1,4 +1,4 @@
-(window.piskel_locales = window.piskel_locales || {}).en_us = {
+(window.piskel_locales = window.piskel_locales || {}).en_US = {
   circleDrawingTool: function(d) { return "Circle tool"; },
   colorPickerDrawingTool: function(d) { return "Color picker"; },
   colorSwapDrawingTool: function(d) { return "Paint all pixels of the same color"; },
@@ -110,7 +110,7 @@
   changelogSetting: function(d) { return "CHANGELOG" },
   changelogSettingDescriptorDescription: function(d) { return "View the changelog for every version of Piskel and Piskel Sharp, including future update plans." }
 };
-(window.piskel_locales = window.piskel_locales || {}).es_mx = {
+(window.piskel_locales = window.piskel_locales || {}).es_MX = {
   circleDrawingTool: function(d) { return "Herramienta de círculo"; },
   colorPickerDrawingTool: function(d) { return "Selector de color"; },
   colorSwapDrawingTool: function(d) { return "Pintar todos los píxeles del mismo color"; },

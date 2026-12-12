@@ -40,6 +40,7 @@
     this.tabContentlEl.innerHTML = pskl.utils.Template.get(this.tabs[tabId].template);
     this.currentController = new this.tabs[tabId].controller(pskl.app.piskelController, this.parentController);
     this.currentController.init();
+    pskl.utils.i18n.applyTo(this.tabContentlEl, pskl.app.settingsController.i18n);
     this.currentTab = tabId;
     pskl.UserSettings.set(this.settingsName, tabId);
 

@@ -6,9 +6,7 @@
     this.toolId = 'tool-center';
     this.helpText = this.i18n.centerTransformTool();
     this.tooltipDescriptors = [];
-    if (pskl.Immutables.ENABLE_MULTIPLE_LAYERS) {
-      this.tooltipDescriptors.push({key : 'ctrl', description : i18n.centerTransformToolDescriptorApplyToAllLayers()});
-    }
+    this.tooltipDescriptors.push({key : 'ctrl', description : i18n.centerTransformToolDescriptorApplyToAllLayers()});
     this.tooltipDescriptors.push({key : 'shift', description : i18n.centerTransformToolDescriptorApplyToAllFrames()});
   };
 

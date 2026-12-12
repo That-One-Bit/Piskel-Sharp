@@ -1,11 +1,11 @@
 <script type="text/html" id="templates/settings/export/gif.html">
   <div class="export-panel-gif">
-    <div class="export-panel-header export-info">
+    <div class="export-panel-header export-info" data-i18n="gifExportSettingSectionDesc">
       Convert your sprite to an animated GIF.
     </div>
     <div class="gif-export-warning">
       <div class="gif-export-warning-icon icon-common-warning-red">&nbsp;</div>
-      <div class="gif-export-warning-message">
+      <div class="gif-export-warning-message" data-i18n="gifExportSettingSectionWarningMessage">
         Too many colors: can not preserve original colors or transparency.
       </div>
     </div>
@@ -14,15 +14,16 @@
       <label for="gif-repeat-checkbox"
              title="Uncheck to play the animation only one time."
              rel="tooltip"
-             data-placement="top">Loop repeatedly</label>
+             data-placement="top"
+             data-i18n="gifExportSettingSectionLoopRepeatedly">Loop repeatedly</label>
     </div>
     <div class="export-panel-section export-panel-row">
-      <button type="button" class="button button-primary gif-download-button">Download</button>
-      <div class="export-info">Download as an animated GIF.</div>
+      <button type="button" class="button button-primary gif-download-button" data-i18n="gifExportSettingSectionDownload">Download</button>
+      <div class="export-info" data-i18n="gifExportSettingSectionDownloadDesc">Download as an animated GIF.</div>
     </div>
     <div class="export-panel-section export-panel-row">
-      <button type="button" class="button button-primary gif-upload-button">Upload</button>
-      <div class="export-info">Upload as an animated GIF to a public URL.</div>
+      <button type="button" class="button button-primary gif-upload-button" data-i18n="gifExportSettingSectionUpload">Upload</button>
+      <div class="export-info" data-i18n="gifExportSettingSectionUploadDesc">Upload as an animated GIF to a public URL.</div>
     </div>
     <div class="gif-upload">
       <div class="gif-export-preview"></div>

@@ -10,6 +10,8 @@
     var anchorWidgetContainer = this.container.querySelector('.resize-anchor-container');
     this.anchorWidget = new pskl.widgets.AnchorWidget(anchorWidgetContainer);
     this.defaultSizeController = new ns.DefaultSizeController(piskelController);
+
+    this.onLocaleChanged_ = this.onLocaleChanged_.bind(this);
   };
 
   pskl.utils.inherit(ns.ResizeController, pskl.controller.settings.AbstractSettingController);
@@ -50,11 +52,15 @@
     this.addEventListener(this.resizeContentCheckbox, 'change', this.onResizeContentChange_);
     this.addEventListener(this.maintainRatioCheckbox, 'change', this.onMaintainRatioChange_);
 
+    $.subscribe(Events.LOCALE_CHANGED, this.onLocaleChanged_);
+
     this.defaultSizeController.init();
   };
 
   ns.ResizeController.prototype.destroy = function () {
     this.updateUserPreferences_();
+
+    $.unsubscribe(Events.LOCALE_CHANGED, this.onLocaleChanged_);
 
     this.anchorWidget.destroy();
     this.sizeInputWidget.destroy();
@@ -125,53 +131,53 @@
     var html = '';
 
     // Width
-    // ----------------------------
     var templateData = {
       inputName: 'resize-width',
-      spanText: i18n.resizeSettingSectionWidth()
+      spanText: i18n.resizeSettingSectionWidth(),
+      i18nKey: 'resizeSettingSectionWidth'
     };
     var templateId = 'resize-tool-template';
     html += pskl.utils.Template.fillInTemplate(templateId, templateData);
 
     // Height
-    // ----------------------------
     templateData = {
       inputName: 'resize-height',
-      spanText: i18n.resizeSettingSectionHeight()
+      spanText: i18n.resizeSettingSectionHeight(),
+      i18nKey: 'resizeSettingSectionHeight'
     };
     templateId = 'resize-tool-template';
     html += pskl.utils.Template.fillInTemplate(templateId, templateData);
 
-    // Checkbox
-    // ----------------------------
+    // Maintain aspect ratio checkbox
     templateData = {
       cssClass: 'resize-ratio-checkbox',
-      spanText: i18n.resizeSettingSectionMaintainAspectRatio()
+      spanText: i18n.resizeSettingSectionMaintainAspectRatio(),
+      i18nKey: 'resizeSettingSectionMaintainAspectRatio'
     };
     templateId = 'ratio-canvas-template';
     html += pskl.utils.Template.fillInTemplate(templateId, templateData);
 
-    // Ratio
-    // ----------------------------
+    // Resize canvas content checkbox
     templateData = {
       cssClass: 'resize-content-checkbox',
-      spanText: i18n.resizeSettingSectionResizeCanvasContent()
+      spanText: i18n.resizeSettingSectionResizeCanvasContent(),
+      i18nKey: 'resizeSettingSectionResizeCanvasContent'
     };
     templateId = 'ratio-canvas-template';
     html += pskl.utils.Template.fillInTemplate(templateId, templateData);
 
     // Anchor
-    // ----------------------------
     templateData = {
-      spanText: i18n.resizeSettingSectionAnchor()
+      spanText: i18n.resizeSettingSectionAnchor(),
+      i18nKey: 'resizeSettingSectionAnchor'
     };
     templateId = 'resize-anchor-template';
     html += pskl.utils.Template.fillInTemplate(templateId, templateData);
 
-    // Submit Button
-    // ----------------------------
+    // Submit button
     templateData = {
-      valueText: i18n.resizeSettingSectionSubmitButton()
+      valueText: i18n.resizeSettingSectionSubmitButton(),
+      i18nKey: 'resizeSettingSectionSubmitButton'
     };
     templateId = 'resize-button-template';
     html += pskl.utils.Template.fillInTemplate(templateId, templateData);
@@ -182,28 +188,28 @@
   ns.ResizeController.prototype.createResizeCanvasDefaultForm = function (i18n) {
     var html = '';
 
-    // Default Width
-    // ----------------------------
+    // Default width
     var templateData = {
       spanText: i18n.resizeSettingSectionDefaultWidth(),
-      inputName: 'default-width'
+      inputName: 'default-width',
+      i18nKey: 'resizeSettingSectionDefaultWidth'
     };
     var templateId = 'resize-tool-template';
     html += pskl.utils.Template.fillInTemplate(templateId, templateData);
 
-    // Default Height
-    // ----------------------------
+    // Default height
     templateData = {
       spanText: i18n.resizeSettingSectionDefaultHeight(),
-      inputName: 'default-height'
+      inputName: 'default-height',
+      i18nKey: 'resizeSettingSectionDefaultHeight'
     };
     templateId = 'resize-tool-template';
     html += pskl.utils.Template.fillInTemplate(templateId, templateData);
 
-    // Default Submit Button
-    // ----------------------------
+    // Default submit button
     templateData = {
-      valueText: i18n.resizeSettingSectionDefaultSubmitButton()
+      valueText: i18n.resizeSettingSectionDefaultSubmitButton(),
+      i18nKey: 'resizeSettingSectionDefaultSubmitButton'
     };
     templateId = 'resize-button-template';
     html += pskl.utils.Template.fillInTemplate(templateId, templateData);
@@ -236,24 +242,13 @@
     $('#default-size-form').html(html);
   };
 
+  ns.ResizeController.prototype.onLocaleChanged_ = function (evt, i18n) {
+    this.switchLocale_(i18n);
+  };
+
   ns.ResizeController.prototype.switchLocale_ = function (i18n) {
     this.i18n = i18n;
-    this.this = ns.ResizeController;
-
-    var selection = document.querySelector(
-      '.icon-settings-resize-white'
-    );
-
-    if (selection) {
-      selection.setAttribute(
-        'data-original-title',
-        '<span class="highlight">' +
-          this.i18n.resizeSetting() +
-          '</span><br>' +
-          this.i18n.resizeSettingDescriptorResizeTheDrawingArea()
-      );
-    }
-
-    this.this(i18n);
+    $('#settings-title').html(this.createResizeTitle(i18n));
+    $('#settings-title-default').html(this.createResizeTitleDefault(i18n));
   };
 })();
