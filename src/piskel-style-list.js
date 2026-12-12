@@ -26,6 +26,7 @@
   "css/dialogs-import.css",
   "css/dialogs-performance-info.css",
   "css/dialogs-unsupported-browser.css",
+  "css/dialogs-changelogs.css",
   "css/notifications.css",
   "css/(layer, transform, pallete) column.css",
   "css/toolbox-layers-list.css",

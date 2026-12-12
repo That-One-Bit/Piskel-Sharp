@@ -30,10 +30,22 @@
       template : 'templates/dialogs/browse-backups.html',
       controller : ns.backups.BrowseBackups
     },
-    'piskel-sharp-changelog' : {
+    'changelog-sharp' : {
       template : 'templates/dialogs/piskel-sharp-changelog.html',
+      controller : ns.changelogs.SharpChangelogController
+    },
+    'changelog-original' : {
+      template : 'templates/dialogs/piskel-original-changelog.html',
       controller : ns.backups.BrowseBackups
-    }
+    },
+    'future-plans' : {
+      template : 'templates/dialogs/future-plans.html',
+      controller : ns.backups.BrowseBackups
+    },
+    'credits' : {
+      template : 'templates/dialogs/credits.html',
+      controller : ns.backups.BrowseBackups
+    },
   };
 
   ns.DialogsController = function (piskelController) {

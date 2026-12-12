@@ -35,6 +35,22 @@
   var SEL_SETTING_CLS = 'has-expanded-drawer';
   var EXP_DRAWER_CLS = 'expanded';
 
+  var TOOLTIP_KEYS = {
+    changelog : ['changelogSetting', 'changelogSettingDescriptorDescription'],
+    user      : ['preferencesSetting'],
+    resize    : ['resizeSetting', 'resizeSettingDescriptorResizeTheDrawingArea'],
+    save      : ['saveSetting', 'saveSettingDescriptorSaveToGallerySaveLocallyExportAsFile'],
+    export    : ['exportSetting', 'exportSettingDescriptorExportAsImageSpriteSheetOrGif'],
+    import    : ['importSetting', 'importSettingDescriptorImportAsExistingImageGifOrPiskelFile']
+  };
+
+  // Bootstrap's tooltip moves `title` to `data-original-title` on first hover
+  // Writes to the one it uses
+  function setTooltipText(element, html) {
+    var attr = element.hasAttribute('data-original-title') ? 'data-original-title' : 'title';
+    element.setAttribute(attr, html);
+  }
+
   ns.SettingsController = function (piskelController, i18n) {
     this.i18n = i18n;
     this.piskelController = piskelController;
@@ -53,6 +69,32 @@
     pskl.utils.Event.addEventListener(document.body, 'click', this.onBodyClick_, this);
 
     $.subscribe(Events.CLOSE_SETTINGS_DRAWER, this.closeDrawer_.bind(this));
+    $.subscribe(Events.LOCALE_CHANGED, this.onLocaleChanged_.bind(this));
+
+    this.updateTooltips_(this.i18n);
+  };
+
+  ns.SettingsController.prototype.onLocaleChanged_ = function (evt, i18n) {
+    this.i18n = i18n;
+    this.updateTooltips_(i18n);
+    pskl.utils.i18n.applyTo(this.drawerContainer, i18n, "SettingsController");
+  };
+
+  ns.SettingsController.prototype.updateTooltips_ = function (i18n) {
+    Object.keys(TOOLTIP_KEYS).forEach(function (setting) {
+      var icon = document.querySelector('[data-setting="' + setting + '"]');
+      if (!icon) {
+        return;
+      }
+
+      var keys = TOOLTIP_KEYS[setting];
+      var html = '<span class="highlight">' + i18n[keys[0]]() + '</span><br/>';
+      if (keys[1]) {
+        html += i18n[keys[1]]();
+      }
+
+      setTooltipText(icon, html);
+    });
   };
 
   ns.SettingsController.prototype.onSettingsContainerClick_ = function (evt) {
@@ -93,6 +135,8 @@
     this.currentController = new settings[setting].controller(this.piskelController, this.i18n);
     this.currentController.init();
 
+    pskl.utils.i18n.applyTo(this.drawerContainer, this.i18n, "SettingsController");
+
     pskl.app.shortcutService.registerShortcut(this.closeDrawerShortcut, this.closeDrawer_.bind(this));
 
     pskl.utils.Dom.removeClass(SEL_SETTING_CLS);
@@ -124,12 +168,5 @@
         this.currentController = null;
       }
     }
-  };
-
-  ns.SettingsController.prototype.switchLocale_ = function (i18n) {
-    this.i18n = i18n;
-
-    // Only in resize Controller as of Unique (0.2.1)
-    this.currentController.switchLocale_(i18n);
   };
 })();

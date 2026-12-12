@@ -32,6 +32,7 @@
   "js/utils/FileUtils.js",
   "js/utils/FileUtilsDesktop.js",
   "js/utils/FrameUtils.js",
+  "js/utils/i18n.js",
   "js/utils/ImageResizer.js",
   "js/utils/LayerUtils.js",
   "js/utils/MergeUtils.js",
@@ -170,6 +171,10 @@
   "js/controller/dialogs/PerformanceInfoController.js",
   "js/controller/dialogs/UnsupportedBrowserController.js",
 
+  // Piskel Sharp dialog sub-controllers + data
+  "js/data/changelog/sharp.js",
+  "js/controller/dialogs/changelogs/SharpChangelogController.js",
+
   // Dialogs controller
   "js/controller/dialogs/DialogsController.js",
 
@@ -215,6 +220,7 @@
   "js/service/ImportService.js",
   "js/service/ImageUploadService.js",
   "js/service/ClipboardService.js",
+  "js/service/PrintService.js",
   "js/service/CurrentColorsService.js",
   "js/service/FileDropperService.js",
   "js/service/SelectedColorsService.js",
@@ -266,6 +272,8 @@
   "js/devtools/TestRecordController.js",
   "js/devtools/init.js",
   "js/devtools/lib/Blob.js",
+
+  "js/data/debug/scripts.js",
 
   // Workers
   "js/worker/framecolors/FrameColorsWorker.js",
