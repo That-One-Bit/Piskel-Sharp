@@ -1,0 +1,32 @@
+* text=auto
+
+# Because it is standard practice
+*.js text eol=lf
+*.ts text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+*.less text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+
+# For Windows batch scripts
+*.bat text eol=crlf
+
+# Corruption protection (apparently)
+*.png binary
+*.gif binary
+*.apng binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.webp binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+
+# Treat .piskel files as JSON
+*.piskel text eol=lf

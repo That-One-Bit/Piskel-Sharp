@@ -41,3 +41,9 @@ report
 
 # Test artifacts
 tests/e2e/playwright/tmp
+
+# Archives
+*.zip
+*.7z
+*.gz
+*.xz
