@@ -4,10 +4,10 @@
 
 .textfield {
   box-sizing:border-box;
-  background : #000000;
-  border: 2px solid #570000;
+  background : var(--input-background, #000000);
+  border: 2px solid var(--input-border, #570000);
   border-radius: 6px;
-  padding: 12px 10px;
+  padding: 0px 0px 0px 12px;
   color : #ffffff;
   height: 23px;
   margin-left: 4px;
@@ -22,19 +22,19 @@
 }
 
 .textfield:focus {
-  border-color: #af0000;
+  border-color: var(--input-focus-border, #af0000);
   outline: none;
 }
 
 .textfield-small {
   width : 50px;
-  border-color: #8e0000;
+  border-color: var(--input-border, #8e0000);
 }
 
 .button {
   box-sizing: border-box;
   height: 24px;
-  background-color: #000000;
+  background-color: var(--button-background, #000000);
   border-style: none;
   border-radius: 2px;
   cursor: pointer;
@@ -49,24 +49,24 @@
 }
 
 .button:hover {
-  color: gold;
+  color: var(--highlight-color, #ffd700);
 }
 
 .button-primary {
-  background-color: gold;
+  background-color: var(--bright-main, #ffc600);
   color: black;
 }
 
 .button-primary:hover {
-  background-color: #413800;
-  color: #ffc800;
+  background-color: var(--dark-highlight-hover, #413800);
+  color: var(--light-main, #ffd700);
 }
 
 .button[disabled],
 .button[disabled]:hover {
   cursor:default;
-  background-color: #404040;
-  color: #8d8d8d;
+  background-color: var(--disabled-button, #221d00);
+  color: var(--disabled-text, #8d8d8d);
 }
 
 .import-size-field,

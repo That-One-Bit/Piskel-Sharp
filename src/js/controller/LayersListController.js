@@ -155,7 +155,7 @@
     }
     var opacity = layer.getOpacity();
     if (opacity == 1) {
-      layerItem.querySelector('.layer-item-opacity').style.color = '#ffd700';
+      layerItem.querySelector('.layer-item-opacity').style.color = 'var(--light-main, oklch(from var(--main) min(0.95, calc(l * 1.3)) calc(c * 1.3) calc(h - 3.6)));';
     } else if (opacity == 0) {
       layerItem.querySelector('.layer-item-opacity').style.color = '#969696';
     } else {

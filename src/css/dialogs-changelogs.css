@@ -1,0 +1,23 @@
+#dialog-container.changelog-sharp,
+#dialog-container.changelog-original {
+  width: 650px;
+  height: 500px;
+  top : 50%;
+  left : 50%;
+  position : absolute;
+  margin-left: -325px;
+  margin-top: -250px;
+}
+
+.changelog-entries {
+  padding: 5px;
+  padding-top: 0;
+}
+
+.changelog-entry {
+  padding: 2px;
+}
+
+.dialog-changelog-body {
+  overflow: overlay;
+}

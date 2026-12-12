@@ -69,11 +69,11 @@
   overflow: hidden;
   width: 96px;
 
-  border: var(--light-main) solid 3px;
+  border: var(--light-main, #ffd700) solid 3px;
   border-radius: 4px;
 
   color: #ffffff;
-  background-color: #121212;
+  background-color: var(--add-frame-button);
   font-size: 13px;
   justify-content: center;
   cursor: pointer;
@@ -94,12 +94,12 @@
 
 .add-frame-action:hover {
   color: #fff2ab;
-  background-color: #281b03;
+  background-color: var(--add-frame-button-hover);
 }
 
 .preview-tile {
   position: relative;
-  border: #544700 3px solid;
+  border: var(--frame-border, #544700) 3px solid;
   border-radius: 3px;
   margin: 5px 0;
   width: 96px;
@@ -111,7 +111,7 @@
 }
 
 .preview-tile:hover {
-  border: #c69300 3px solid;
+  border: var(--frame-hover-border, #c69300) 3px solid;
 }
 
 .tile-view {
@@ -148,7 +148,7 @@
 }
 
 .preview-tile .tile-overlay.tile-count.toggled {
-  background-color: gold;
+  background-color: var(--highlight-color, #ffd700);
   color: black;
 }
 
@@ -174,7 +174,7 @@
 }
 
 .preview-tile.selected {
-  border-color: var(--highlight-color);
+  border-color: var(--light-main, #ffd700);
 }
 
 .preview-tile.selected:after {
@@ -183,7 +183,7 @@
   top: 38px;
   right: -9px;
   border: transparent 4px solid;
-  border-left-color: var(--highlight-color);
+  border-left-color: var(--light-main, #ffd700);
   border-width: 6px 0 6px 6px;
   border-style: solid;
 }
@@ -194,6 +194,6 @@
  */
 
 .preview-tile-drop-proxy {
-  border: 3px dashed var(--highlight-color);
+  border: 3px dashed var(--light-main, #ffd700);
   background-color: rgba(255, 215,0, 0.2);
 }

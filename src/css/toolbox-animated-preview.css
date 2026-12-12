@@ -26,7 +26,7 @@
 }
 
 #animated-preview-container {
-  background: #121212;
+  background: var(--toolbox-background, #000000);
   border-radius : 0 0 2px 2px;
   overflow : hidden;
 }
@@ -75,7 +75,7 @@
 }
 
 .preview-toggle-onion-skin:hover {
-  color : var(--dark-main-a);
+  color : var(--sharp-dark-gold-a, #252525);
 }
 
 .preview-toggle-onion-skin-enabled,

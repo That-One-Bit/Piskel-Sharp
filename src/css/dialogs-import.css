@@ -81,7 +81,7 @@
 .import-section-preview {
   position: absolute;
   display: inline-block;
-  border: 1px dashed var(--light-main);
+  border: 1px dashed var(--light-main, #ffd700);
   border-radius: 3px;
   margin-left: 50%;
   top: 10px;
@@ -131,7 +131,7 @@
   font-style: italic;
   font-weight: normal;
   text-shadow: none;
-  color: var(--highlight-color);
+  color: var(--light-main, #ffd700);
 }
 
 [name=smooth-resize-checkbox] {
@@ -187,7 +187,7 @@
 
 .import-meta-label {
   border-radius: 2px 0 0 2px;
-  color: var(--highlight-color);
+  color: var(--light-main, #ffd700);
 }
 
 .import-meta-value {
@@ -239,7 +239,7 @@
 
 .import-resize-option :checked + span,
 .insert-mode-option :checked + span {
-  color: var(--highlight-color);
+  color: var(--light-main, #ffd700);
 }
 
 .import-resize-option input,
@@ -263,11 +263,11 @@
 }
 
 .import-resize-option :checked + span {
-  color: var(--highlight-color);
+  color: var(--light-main, #ffd700);
 }
 
 .import-resize-warning {
-  color: var(--highlight-color);
+  color: var(--light-main, #ffd700);
 }
 
 /**

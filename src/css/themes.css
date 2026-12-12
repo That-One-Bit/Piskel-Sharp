@@ -1,31 +1,136 @@
-html.original, body.original {
-  --light-main: #ffd700;
-  --main: #b49700;
-  --dark-main-a: #c28f00;
-  --dark-main-b: #764c00;
-  --light-secondary: #af0000;
-  --dark-secondary: #5c0000;
-  --dark-highlight: #0d0a06;
-  --secondary-highlight: #e89100;
-  --highlight-color: var(--light-main);
+/**********/
+/* THEMES */
+/**********/
 
-  --slider-display: 3px solid var(--light-secondary);
-  --select: 3px solid var(--light-secondary);
+/* Piskel Sharp's default theme properties */
+html.original, body.original {
+  /* Palette */
+  --highlight-color: var(--sharp-light-gold);
+  --main: #b49700;
+  --light-main: #ffd700;
+  --bright-main: #ffc600;
+  --secondary: #af0000;
+  --secondary-dark: #190000;
+  --tertiary: #e89100;
+  --dark-highlight: #544700;
+  --dark-highlight-hover: #413800;
+
+  /* Surfaces */
+  --background: linear-gradient(243deg, #100b04, #0c0a07);
+  --body-background: #121212;
+  --toolbox-background: #121212;
+  --toolbox-title-background: #000000;
+  --toolbox-buttons: #000000;
+  --zoomed-out-bg: #070707;
+  --drawer-background: #070707;
+  --navigation-bar-bg: #000;
+
+  /* Tools */
   --tool-inactive: #050300;
+  --tool-active: #544700;
+  --tool-hover: #272100;
+
+  /* Layers */
+  --current-layer: #000000;
+  --layer-hover: #000000;
+  --layer-separator: #301400;
+
+  /* Frames */
+  --add-frame-button: #121212;
+  --add-frame-button-hover: #281b03;
+  --frame-border: #544700;
+  --frame-hover-border: #c69300;
+  --frames-list-border: rgb(194 143 0);
+
+  /* Controls */
+  --slider-display: #5c0000;
+  --range-hover: #af0000;
+  --select: 3px solid var(--sharp-light-red);
+  --picker-border: #544700;
+  --picker-border-hover: #7f6b00ad;
+  --picker-inactive: #836f00;
+  --picker-hover: #9d8500;
+  --picker-active: #ffd700;
+  --disabled-button: #221d00;
+  --disabled-text: #8d8d8d;
+  --checkbox-accent: #5c0000;
+
+  /* Shared component compatibility */
+  --dialog-backgrounds: #090909;
+  --palette-create-background: #000;
+  --button-background: #000000;
+  --input-background: #000000;
+  --input-border: #570000;
+  --input-focus-border: #af0000;
+  --tooltip-text: #ffffff;
+  --tooltip-border: #764c00;
+  --toolbox-separator: #f8f8f8;
+  --settings-text: #ffffff;
+  --tool-label-background: linear-gradient(180deg, #1a1c1e, #0d1012);
 }
 
+/* Original Piskel is an explicit alternate, never the fallback. */
 html.piskel, body.piskel {
-  --light-main: #ffd700;
+  /* Palette */
   --main: #b49700;
-  --dark-main-a: #252525;
-  --dark-main-b: #764c00;
-  --light-secondary: #af0000;
-  --dark-secondary: #5c0000;
-  --dark-highlight: #0d0a06;
-  --secondary-highlight: #e89100;
-  --highlight-color: var(--light-main);
+  --light-main: #ffd700;
+  --bright-main: #ffd700;
+  --dark-main-a: #c28f00;
+  --dark-highlight: #222;
+  --secondary: #888;
+  --secondary-dark: #222;
+  --tertiary: #aaa;
 
-  --slider-display: 3px solid var(--light-secondary);
-  --select: 3px solid var(--light-secondary);
+  /* Surfaces */
+  --background: #1d1d1d;
+  --body-background: #1d1d1d;
+  --toolbox-background: #222;
+  --toolbox-title-background: #222;
+  --toolbox-buttons: #3f3f3f;
+  --drawer-background: #444;
+  --zoomed-out-bg: #A0A0A0;
+  --navigation-bar-bg: #2d2d2d;
+
+  /* Tools */
   --tool-inactive: #3a3a3a;
+  --tool-active: #444;
+  --tool-hover: #444;
+
+  /* Layers */
+  --current-layer: #333;
+  --layer-separator: #444;
+  --layer-hover: #222;
+
+  /* Frames */
+  --frames-list-border: rgba(50, 50, 50, 0.4);
+  --add-frame-button: #222;
+  --add-frame-button-hover: initial;
+  --frame-border: #444;
+  --frame-hover-border: #999;
+
+  /* Controls */
+  --slider-display: auto;
+  --range-hover: auto;
+  --disabled-button: #aaa;
+  --disabled-text: #777;
+  --picker-border: #666;
+  --picker-border-inactive: #444;
+  --picker-border-hover: var(--secondary);
+  --picker-active: #ffd700;
+  --picker-inactive: #FFF;
+  
+  --checkbox-accent: initial;
+
+  /* Shared component compatibility */
+  --dialog-backgrounds: #444;
+  --palette-create-background: #333;
+  --button-background: #666;
+  --input-background: #000000;
+  --input-border: #888;
+  --input-focus-border: gold;
+  --tooltip-text: #999;
+  --tooltip-border: #999;
+  --toolbox-separator: #666;
+  --settings-text: #ccc;
+  --tool-label-background: none;
 }

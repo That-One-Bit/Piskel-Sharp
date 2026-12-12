@@ -8,5 +8,5 @@
 
 .changelog-highlight {
   font-weight: bold;
-  color: var(--light-main);
+  color: var(--light-main, #ffd700);
 }

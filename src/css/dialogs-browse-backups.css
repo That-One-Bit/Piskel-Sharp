@@ -130,7 +130,7 @@
 .browse-backups .session-details-info,
 .browse-backups .snapshot-details-info {
   font-size: 11px;
-  color: var(--secondary-highlight);
+  color: var(--tertiary);
   line-height: 1.5em;
 }
 

@@ -42,7 +42,7 @@
 
 .local-piskel-list-head {
   font-weight: bold;
-  color: var(--highlight-color);
+  color: var(--light-main, #ffd700);
 }
 
 .local-piskel-load-button,

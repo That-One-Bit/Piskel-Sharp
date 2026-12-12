@@ -35,7 +35,7 @@
 
 .layers-toggle-preview-enabled,
 .layers-toggle-preview-enabled:hover {
-  color : var(--light-main);
+  color : var(--light-main, #ffd700);
 }
 
 /**
@@ -62,7 +62,7 @@
   display: flex;
   height:24px;
   line-height: 24px;
-  border-top: 1px solid #301400;
+  border-top: 1px solid var(--layer-separator, #301400);
   cursor: pointer;
 }
 
@@ -83,16 +83,17 @@
 }
 
 .layer-item:hover {
-  background : #000000;
+  background : var(--layer-hover, #000000);
 }
 
 .layer-item-opacity {
   padding: 0 8px 0 8px;
   flex: 0 auto;
+  color: var(--light-main, #ffd700);
 }
 
 .current-layer-item,
 .current-layer-item:hover {
-  background : #000000;
-  color: var(--light-main);
+  background : var(--current-layer, #000000);
+  color: var(--light-main, #ffd700);
 }

@@ -140,7 +140,7 @@
   right: 0;
 
   background-color: black;
-  color: var(--highlight-color);
+  color: var(--light-main, #ffd700);
 
   font-family: Tahoma;
   font-size: 0.5em;

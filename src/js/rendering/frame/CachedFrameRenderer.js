@@ -40,6 +40,7 @@
       pskl.UserSettings.get('SEAMLESS_OPACITY'),
       offset.x, offset.y,
       size.width, size.height,
+      pskl.Mutables.ZOOMED_OUT_BACKGROUND_COLOR,
       frame.getHash()
     ].join('-');
 

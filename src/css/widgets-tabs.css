@@ -15,7 +15,7 @@
   width: 100%;
   height: 1px;
   z-index: 0;
-  background-color: var(--highlight-color);
+  background-color: var(--light-main, #ffd700);
 }
 
 .tab-item {
@@ -31,11 +31,11 @@
 
 .tab-item.selected,
 .tab-item:hover {
-  color: var(--highlight-color);
+  color: var(--light-main, #ffd700);
 }
 
 .tab-item.selected {
-  border-color: var(--highlight-color);
+  border-color: var(--light-main, #ffd700);
   border-bottom-color: #444;
   border-style: solid;
   border-width: 1px;

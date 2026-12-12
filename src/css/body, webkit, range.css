@@ -31,12 +31,12 @@ input[type="submit"] {
 /* IE11 applies a big default margin for range inputs */
 input[type="range"] {
   padding: 0;
-  accent-color: var(--dark-secondary);
+  accent-color: var(--slider-display, #5c0000);
 }
 
 input[type="range"]:hover {
   padding: 0;
-  accent-color: var(--light-secondary);
+  accent-color: var(--range-hover, #af0000);
 }
 
 /* Force apparition of scrollbars on leopard */
@@ -47,14 +47,14 @@ input[type="range"]:hover {
 
 ::-webkit-scrollbar-thumb {
     border-radius: 2px;
-    background-color: #ffc600
+    background-color: var(--bright-main, #ffc600);
 }
 
 /* The border/bar thing next to the frames list */
 ::-webkit-scrollbar-track {
-   background-color: rgb(194 143 0);
+   background-color: var(--frames-list-border, rgb(194 143 0))
 }
 
 a, a:visited {
-  color: var(--dark-highlight);
+  color: var(--sharp-black, #0d0a06)
 }

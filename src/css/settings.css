@@ -29,12 +29,12 @@
   text-transform: uppercase;
   color: #ffffff;
   text-align: center;
-  background: linear-gradient(180deg, #1a1c1e, #0d1012);
+  background: var(--tool-label-background, linear-gradient(180deg, #1a1c1e, #0d1012));
 }
 
 .drawer-content {
   overflow: hidden;
-  background-color: #070707;
+  background-color: var(--drawer-background, #070707);
   height: 550px;
   max-height: 100%;
   width: 280px;
@@ -52,7 +52,7 @@
   background-color: #000000;
   margin-right: 0;
   padding-right: 0px;
-  border-left : 3px solid #ffd700;
+  border-left : 3px solid var(--highlight-color, #ffd700);
 }
 
 /************************************************************************************************/
@@ -74,7 +74,7 @@
   margin-top: 20px;
   margin-bottom: 10px;
   text-transform: uppercase;
-  border-bottom: 1px #af0000 solid;
+  border-bottom: 1px var(--secondary, #af0000) solid;
   padding-bottom: 5px;
   color: gold;
 }
@@ -98,7 +98,7 @@
 
 [name*=checkbox] {
   vertical-align: middle;
-  accent-color: #5c0000;
+  accent-color: var(--checkbox-accent, #5c0000);
 }
 
 /* Container positioning */
@@ -122,7 +122,7 @@
   background-color: #000;
   color: #ffffff;
   padding: 4px 8px;
-  border: 2px solid var(--light-secondary);
+  border: 2px solid var(--secondary, #af0000);
   border-radius: 4px;
   cursor: pointer;
   user-select: none;
@@ -144,7 +144,7 @@
   padding: 0;
   list-style: none;
   background-color: #000;
-  border: 2px solid var(--dark-secondary);
+  border: 2px solid var(--dark-secondary, #5c0000);
   border-radius: 4px;
   box-sizing: border-box;
   z-index: 10;

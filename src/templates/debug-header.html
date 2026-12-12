@@ -9,13 +9,16 @@
     height: 40px;
     line-height: 40px;
     font-size: 24px;
-    background: black;
-    color: gold;
+    background: var(--navigation-bar-bg);
+    color: var(
+      --light-main,
+      oklch(from var(--main) min(0.95, calc(l * 1.3)) calc(c * 1.3) calc(h - 3.6))
+    );
     z-index: 100;
   }
 
   .piskel-name.piskel-name-saving {
-    color: red;
+    color: var(--secondary);
   }
 
   .new-piskel-desktop {
@@ -31,7 +34,10 @@
     border-radius: 3px;
     font-size: 22px;
     color: black;
-    background: gold;
+    background: var(
+      --light-main,
+      oklch(from var(--main) min(0.95, calc(l * 1.3)) calc(c * 1.3) calc(h - 3.6))
+    );
     text-decoration: none;
 
     align-items: center;

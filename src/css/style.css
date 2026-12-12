@@ -1,5 +1,5 @@
 body {
-  background: #1D1D1D;
+  background: var(--background, #121212);
 }
 
 /* Browser fixes */
@@ -21,7 +21,7 @@ body {
 }
 
 .highlight {
-  color: var(--highlight-color);
+  color: var(--light-main, #ffd700);
 }
 
 .pull-top,
@@ -68,7 +68,7 @@ body {
  * TOOLTIPS
  */
 .tooltip-shortcut {
-  color: var(--highlight-color);
+  color: var(--light-main, #ffd700);
 }
 
 .tooltip-container {
@@ -76,7 +76,7 @@ body {
 }
 
 .tooltip-descriptor {
-  color:#999;
+  color: var(--tooltip-text, #ffffff);
 }
 
 .tooltip-descriptor:last-child {
@@ -85,7 +85,7 @@ body {
 
 .tooltip-descriptor-button {
   padding: 2px;
-  border: 1px Solid #999;
+  border: 1px Solid var(--tooltip-border, #764c00);
   font-size: 0.8em;
   margin-right: 5px;
   width: 35px;

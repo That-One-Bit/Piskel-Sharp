@@ -1,6 +1,7 @@
 (function () {
   var ns = $.namespace('pskl');
 
+  // Originally separated from the 'Constants' module, becoming Mutables and Immutables
   ns.Immutables = {
     DEFAULT : {
       HEIGHT : 16,
@@ -54,13 +55,5 @@
     APPENGINE_SAVE_URL : 'save',
     IMAGE_SERVICE_UPLOAD_URL : '{{protocol}}://piskel-imgstore-b.appspot.com/__/upload',
     IMAGE_SERVICE_GET_URL : '{{protocol}}://piskel-imgstore-b.appspot.com/img/',
-
-    // Theme JS stuff
-    themes : {
-      canvas : {
-        original : '#070707',
-        piskel : '#A0A0A0'
-      }
-    }
   };
 })();

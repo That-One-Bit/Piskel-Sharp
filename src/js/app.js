@@ -43,7 +43,8 @@
       if (window.piskel_locale === undefined) {
         window.piskel_locale = pskl.UserSettings.get(pskl.UserSettings.USER_LOCALE);
       }
-      var i18n = window.piskel_locales[window.piskel_locale];
+
+      let i18n = window.piskel_locales[window.piskel_locale];
       console.log("UserSettings Locale: ", pskl.UserSettings.get(pskl.UserSettings.USER_LOCALE));
 
       /**
@@ -59,11 +60,8 @@
         * 'piskel' is also available.
       */
 
-      if (pskl.UserSettings.USER_THEME === undefined) {
-        pskl.UserSettings.USER_THEME = pskl.UserSettings.get(pskl.UserSettings.USER_THEME)
-      }
-
-      console.log("UserSettings Theme: ", pskl.UserSettings.get(pskl.UserSettings.USER_THEME));
+      console.log("UserSettings Theme: ", pskl.UserSettings.get("USER_THEME"));
+      pskl.app.switchTheme(pskl.UserSettings.get("USER_THEME"));
 
       /**
        * When started from APP Engine, appEngineToken_ (Boolean) should be set on window.pskl
@@ -336,15 +334,21 @@
       this.toolController.init();
       this.framesListController.switchLocale_(i18n);
       
-      // Don't forget to add an sL_ function to each drawer controller
-      this.settingsController.switchLocale_(i18n);
       this.initTooltips_();
 
       // Add USER_LOCALE saving to Misc. Pref C before release
+      $.publish(Events.LOCALE_CHANGED, [i18n]);
     },
 
     switchTheme : function switchTheme(theme) {
-      pskl.UserSettings.set(pskl.UserSettings.USER_THEME, theme);
+      let themes = ['original', 'piskel']; // ['original', 'piskel']
+      [document.documentElement, document.body].forEach(function (element) {
+        element.classList.remove.apply(element.classList, themes);
+        element.classList.add(theme);
+      });
+
+      pskl.Mutables.refThemeColors();
+      $.publish(Events.THEME_CHANGED);
     }
   };
 })();

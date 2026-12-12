@@ -83,7 +83,7 @@
 }
 
 .add-frame-action:hover {
-  border-color: var(--highlight-color);
+  border-color: var(--light-main, #ffd700);
 }
 
 .preview-tile {
@@ -162,7 +162,7 @@
 }
 
 .preview-tile.selected {
-  border-color: var(--highlight-color);
+  border-color: var(--light-main, #ffd700);
 }
 
 .preview-tile.selected:after {
@@ -171,7 +171,7 @@
   top: 38px;
   right: -9px;
   border: transparent 4px solid;
-  border-left-color: var(--highlight-color);
+  border-left-color: var(--light-main, #ffd700);
   border-width: 6px 0 6px 6px;
   border-style: solid;
 }
@@ -182,6 +182,6 @@
  */
 
 .preview-tile-drop-proxy {
-  border: 3px dashed var(--highlight-color);
+  border: 3px dashed var(--light-main, #ffd700);
   background-color: rgba(255, 215,0, 0.2);
 }

@@ -28,7 +28,7 @@
   top: 85px;
   height: 460px;
   border: 1px solid black;
-  background: #000000;
+  background: var(--palette-create-background);
 }
 
 .color-picker-container {
@@ -37,7 +37,7 @@
   top:0;
   bottom:0;
   right:0;
-  background: #190000;
+  background: var(--secondary-dark);
 }
 
 .create-palette-actions {

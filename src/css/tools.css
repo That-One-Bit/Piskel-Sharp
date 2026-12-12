@@ -4,12 +4,12 @@
   width: 46px;
   height: 46px;
   margin: 1px;
-  background-color: var(--tool-inactive);
+  background-color: var(--tool-inactive, #3a3a3a);
 }
 
 .tool-icon.selected {
   cursor: default;
-  background-color: #544700;
+  background-color: var(--tool-active, #544700);
 }
 
 .tool-icon.selected:before {
@@ -17,12 +17,12 @@
   position : absolute;
   height : 100%;
   width : 100%;
-  border: 3px solid var(--highlight-color);
+  border: 3px solid var(--highlight-color, #ffd700);
   box-sizing: border-box;
 }
 
 .tool-icon:hover {
-  background-color: #272100;
+  background-color: var(--tool-hover, #272100);
 }
 
 /*

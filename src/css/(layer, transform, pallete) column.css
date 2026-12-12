@@ -14,13 +14,13 @@
   font-size: 15px;
   /* reset for firefox */
   height: 16px;
-  background: #000000;
+  background: var(--toolbox-title-background, #000000);
 }
 
 .toolbox-buttons {
   flex-shrink: 0;
   overflow: hidden;
-  border-top: 1px solid #f8f8f8;
+  border-top: 1px solid var(--toolbox-separator, #f8f8f8);
   border-bottom: 1px solid #222;
 }
 
@@ -31,12 +31,12 @@
   border-width: 0 1px 0 0;
   border-radius: 0;
 
-  background-color: #000;
+  background-color: var(--toolbox-buttons, #000000);
 }
 
 .toolbox-buttons .button[disabled],
 .toolbox-buttons .button[disabled]:hover {
-  background-color: #221d00;
+  background-color: var(--disabled-button, #221d00);
 }
 
 .toolbox-buttons button:last-child {

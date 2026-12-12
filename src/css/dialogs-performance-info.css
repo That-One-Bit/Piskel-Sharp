@@ -49,7 +49,7 @@
 }
 
 .dialog-performance-info-body sup {
-  color: var(--highlight-color);
+  color: var(--light-main, #ffd700);
   cursor: pointer;
 }
 

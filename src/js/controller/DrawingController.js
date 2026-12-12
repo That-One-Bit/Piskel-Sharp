@@ -60,6 +60,7 @@
     window.addEventListener('resize', this.startResizeTimer_.bind(this));
 
     $.subscribe(Events.USER_SETTINGS_CHANGED, this.onUserSettingsChange_.bind(this));
+    $.subscribe(Events.THEME_CHANGED, this.render.bind(this));
     $.subscribe(Events.FRAME_SIZE_CHANGED, this.onFrameSizeChange_.bind(this));
 
     var shortcuts = pskl.service.keyboard.Shortcuts;
@@ -87,9 +88,9 @@
     this.container.addEventListener('mousedown', this.onMousedown_.bind(this));
 
     if (pskl.utils.UserAgent.isChrome || pskl.utils.UserAgent.isIE11) {
-      this.container.addEventListener('mousewheel', this.onMousewheel_.bind(this));
+      this.container.addEventListener('mousewheel', this.onMousewheel_.bind(this), {passive: false});
     } else {
-      this.container.addEventListener('wheel', this.onMousewheel_.bind(this));
+      this.container.addEventListener('wheel', this.onMousewheel_.bind(this), {passive: false});
     }
 
     window.addEventListener('mouseup', this.onMouseup_.bind(this));
@@ -125,7 +126,7 @@
    * @private
    */
   ns.DrawingController.prototype.onUserSettingsChange_ = function (evt, settingsName, settingsValue) {
-    if (settingsName == pskl.UserSettings.SHOW_GRID) {
+    if (settingsName == pskl.UserSettings.GRID_ENABLED) {
       console.warn('DrawingController:onUserSettingsChange_ not implemented !');
     } else if (settingsName == pskl.UserSettings.ONION_SKIN || settingsName == pskl.UserSettings.LAYER_PREVIEW) {
       this.onionSkinRenderer.clear();

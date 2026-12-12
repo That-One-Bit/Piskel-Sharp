@@ -1,10 +1,7 @@
-// TODO(ThatOneBit): put under pskl namespace.
-/**
- * @requires Immutables
- */
 (function () {
   var ns = $.namespace('pskl');
 
+  // Originally separated from the 'Constants' module, becoming Mutables and Immutables
   ns.Mutables = {
     /*
     * Fake semi-transparent color used to highlight transparent
@@ -19,6 +16,14 @@
     TOOL_HIGHLIGHT_COLOR_LIGHT: 'rgba(255, 255, 255, 0.2)',
     TOOL_HIGHLIGHT_COLOR_DARK: 'rgba(0, 0, 0, 0.2)',
 
-    ZOOMED_OUT_BACKGROUND_COLOR : '#FFF'
+    ZOOMED_OUT_BACKGROUND_COLOR : '#070707',
+
+    refThemeColors : function () {
+      var value = getComputedStyle(document.body).getPropertyValue('--zoomed-out-bg').trim();
+      if (value) {
+        this.ZOOMED_OUT_BACKGROUND_COLOR = value;
+      }
+    }
+
   }
 })();

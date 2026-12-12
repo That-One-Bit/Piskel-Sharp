@@ -1,5 +1,5 @@
 body {
-  background: #121212;
+  background: var(--body-background, #121212);
 }
 
 /* Browser fixes */
@@ -21,7 +21,7 @@ body {
 }
 
 .highlight {
-  color: gold;
+  color: var(--highlight-color, #ffd700);
 }
 
 .pull-top,
@@ -53,7 +53,7 @@ body {
 
 .checkbox-fix {
   margin: 3px 3px 3px 0;
-  accent-color: #5c0000;
+  accent-color: var(--checkbox-accent, #5c0000);
 }
 
 .checkbox-container {
@@ -69,7 +69,7 @@ body {
  * TOOLTIPS
  */
 .tooltip-shortcut {
-  color: gold;
+  color: var(--highlight-color, #ffd700);
 }
 
 .tooltip-container {
@@ -77,7 +77,7 @@ body {
 }
 
 .tooltip-descriptor {
-  color:#ffffff;
+  color: var(--tooltip-text, #ffffff);
 }
 
 .tooltip-descriptor:last-child {
@@ -86,7 +86,7 @@ body {
 
 .tooltip-descriptor-button {
   padding: 2px;
-  border: 1px Solid #764c00;
+  border: 1px Solid var(--tooltip-border, #764c00);
   font-size: 0.8em;
   margin-right: 5px;
   width: 35px;
