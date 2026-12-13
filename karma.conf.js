@@ -1,21 +1,16 @@
 // Karma configuration
 const process = require('process');
 process.env.CHROME_BIN = require('puppeteer').executablePath();
-// Generated on Tue Jul 22 2014 23:49:26 GMT+0200 (Romance Daylight Time)
-
-let findpath = undefined;
+// Rewritten on 2026-12-13 17:41 UTC-5
 
 module.exports = async function (config) {
-
-  await import('nw')
-  .then((module) => {
-    findpath = module.findpath;
-    process.env.CHROMIUM_BIN = findpath();
-  })
-  .catch((error) => {
+  try {
+    const nw = await import('nw');
+    process.env.CHROMIUM_BIN = await nw.findpath();
+  } catch (error) {
     console.error(error);
     process.exit(1);
-  });
+  }
 
   var mapToSrcFolder = function (path) { return ['src', path].join('/'); };
 

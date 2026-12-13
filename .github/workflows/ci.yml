@@ -55,6 +55,8 @@ jobs:
           cache: true
       - name: Install dependencies
         run: npm ci
+      - name: Install chrome
+        run: npx puppeteer browsers install chrome
       - name: Run Karma unit tests
         run: npm run unit-tests
 

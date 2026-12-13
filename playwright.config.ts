@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-const baseUrl = 'http://localhost:9001';
+const baseUrl = 'http://localhost:9991';
 
 export default defineConfig({
   testDir: 'tests/e2e/playwright',
