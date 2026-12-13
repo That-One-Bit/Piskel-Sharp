@@ -6,6 +6,7 @@
   ns.PopupPreviewController = function (piskelController) {
     this.piskelController = piskelController;
     this.popup = null;
+    this.popupWindow = null;
     this.renderer = null;
     this.renderFlag = false;
   };
@@ -20,14 +21,45 @@
 
   ns.PopupPreviewController.prototype.open = function () {
     if (!this.isOpen()) {
-      this.popup = window.open('about:blank', '', 'width=320,height=320');
-      window.setTimeout(this.onPopupLoaded.bind(this), 500);
+      if (pskl.utils.Environment.detectNodeWebkit()) {
+        this.openNwPopup_();
+      } else {
+        this.popup = window.open('about:blank', '', 'width=320,height=320');
+        window.setTimeout(this.onPopupLoaded.bind(this), 500);
+      }
     } else {
       this.popup.focus();
     }
   };
 
+  // In NW.js, open the preview as a proper NW window instead of a DOM
+  // window.open popup. On Windows, closing a DOM popup also closed the
+  // main window; an nw.Window has its own close/closed lifecycle,
+  // independent from the main window.
+  ns.PopupPreviewController.prototype.openNwPopup_ = function () {
+    var gui = require('nw.gui');
+    gui.Window.open('about:blank', {
+      title: POPUP_TITLE,
+      width: 320,
+      height: 320,
+      focus: true
+    }, function (popupWindow) {
+      this.popupWindow = popupWindow;
+      this.popup = popupWindow.window;
+      // A 'close' listener prevents the native close, so force the popup
+      // window itself closed. The main window is not involved here.
+      popupWindow.on('close', function () {
+        popupWindow.close(true);
+      });
+      popupWindow.on('closed', this.onPopupClosed_.bind(this));
+      popupWindow.on('loaded', this.onPopupLoaded.bind(this));
+    }.bind(this));
+  };
+
   ns.PopupPreviewController.prototype.onPopupLoaded = function () {
+    if (!this.popup || this.popup.closed) {
+      return;
+    }
     this.popup.document.title = POPUP_TITLE;
     this.popup.document.body.innerHTML = pskl.utils.Template.get('popup-preview-partial');
     pskl.utils.Event.addEventListener(this.popup, 'resize', this.onWindowResize_, this);
@@ -75,12 +107,16 @@
   };
 
   ns.PopupPreviewController.prototype.onPopupClosed_ = function () {
-    var popup = this.popup;
     this.popup = null;
+    this.popupWindow = null;
+    this.renderer = null;
+    this.renderFlag = false;
   };
 
   ns.PopupPreviewController.prototype.onMainWindowUnload_ = function () {
-    if (this.isOpen()) {
+    if (this.popupWindow) {
+      this.popupWindow.close(true);
+    } else if (this.isOpen()) {
       this.popup.close();
     }
   };
