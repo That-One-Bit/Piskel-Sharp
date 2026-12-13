@@ -1,5 +1,5 @@
 Bug Description
-<!-- this template is intended for bug reports, you can remove it for features/enhancements !-->
+<!-- this template is intended for bug reports, choose features for requests !-->
 ### Steps to reproduce the bug
 1. Open Piskel Sharp
 2. Select a tool

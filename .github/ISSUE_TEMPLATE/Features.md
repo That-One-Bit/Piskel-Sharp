@@ -1,0 +1,13 @@
+Feature Description
+<!-- this template is intended for feature requests, choose bugs for reporting issues !-->
+### What do you want?
+I want...
+
+### Why do you want this? <!-- What purpose does it serve, is it useful? For who? !-->
+I want this because... 
+It would be useful for...
+
+### Alternatives Considered
+I've tried...
+
+<!-- Feel free to include a screenshot of what you are trying to do, a .piskel file of the sprite, or anything that you think would help. !-->
