@@ -1,8 +1,7 @@
 // Karma configuration
+const process = require('process');
 process.env.CHROME_BIN = require('puppeteer').executablePath();
 // Generated on Tue Jul 22 2014 23:49:26 GMT+0200 (Romance Daylight Time)
-
-const process = require('process');
 
 let findpath = undefined;
 

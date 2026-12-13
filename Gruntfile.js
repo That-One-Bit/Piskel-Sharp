@@ -106,7 +106,7 @@ module.exports = function(grunt) {
 
     connect: {
       prod: getConnectConfig(['dest/prod', 'test'], PORT.PROD, hostname, true),
-      test: getConnectConfig(['dest/prod', 'tests/e2e/data'], PORT.PROD, hostname, true),
+      test: getConnectConfig(['dest/prod', 'tests/e2e/data'], PORT.TEST, hostname, true),
       dev: getConnectConfig(['dest/dev', 'test'], PORT.DEV, hostname, 'http://' + hostname + ':' + PORT.DEV + '/?debug&test=true', true)
     },
 

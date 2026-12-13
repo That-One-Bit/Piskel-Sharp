@@ -36,7 +36,8 @@
     "e2e": "npx playwright test",
     "e2e:interactive": "npx playwright test --ui",
     "unit-tests": "karma start",
-    "unit-tests:watch": "karma start --auto-watch --no-single-run"
+    "unit-tests:watch": "karma start --auto-watch --no-single-run",
+    "prod:test": "npx grunt serve-test"
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",
