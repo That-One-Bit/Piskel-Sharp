@@ -63,7 +63,7 @@
     "karma-chrome-launcher": "3.2.0",
     "karma-jasmine": "4.0.2",
     "load-grunt-tasks": "5.1.0",
-    "nw": "0.114.0-sdk",
+    "nw": "0.121.0",
     "promise-polyfill": "8.3.0",
     "typescript": "^5.8.3",
     "winresourcer": "^0.9.0"
