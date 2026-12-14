@@ -57,8 +57,12 @@ jobs:
         run: npm ci
       - name: Install chrome
         run: npx puppeteer browsers install chrome
+        env:
+          PUPPETEER_CACHE_DIR: ${{ runner.temp }}/puppeteer
       - name: Run Karma unit tests
         run: npm run unit-tests
+        env:
+          PUPPETEER_CACHE_DIR: ${{ runner.temp }}/puppeteer
 
   playwright:
     runs-on: ubuntu-latest
@@ -75,17 +79,4 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run Playwright E2E tests
         run: npm run e2e
-
-  casper-integration:
-    runs-on: ubuntu-22.04
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4.1.7
-      - name: Setup Node
-        uses: volta-cli/action@v4.1.1
-        with:
-          cache: true
-      - name: Install dependencies
-        run: npm ci
-      - name: Run Casper Integration tests
-        run: npm run grunt casper-integration-test
+# CasperJS tests were removed, not sure why they still existed in here.
