@@ -43,8 +43,8 @@ I plan to have this fork updated with the base version of Piskel, and keep it su
 ## Building From Source
 
 Install [Volta](https://volta.sh/) to install the projects required node version.
-Open CMD and run ` npm install -g grunt-cli casperjs `
-And finally run ` npm install ` to finish the building dependencies.
+Install the Node.js version specified by Volta, then run `npm install`.
+Install the Playwright Chromium browser with `npx playwright install chromium` before running the browser test suite.
 
 To build for a platform, select one of the following and run the the script below. At this moment, building for Linux has not been implemented into the package's local scripts.
 

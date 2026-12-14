@@ -1,9 +1,9 @@
 {
   "name": "piskel-sharp",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "A fork of the popular pixel art editor, Piskel, that adds new features and localization.",
-  "author": "Matt Sephton, That-One-Bit",
+  "author": "Matt Sephton and Ethan Cavins",
   "homepage": "https://github.com/that-one-bit/piskel-sharp",
   "license": "Apache-2.0",
   "repository": {
@@ -36,8 +36,7 @@
     "e2e": "npx playwright test",
     "e2e:interactive": "npx playwright test --ui",
     "unit-tests": "karma start",
-    "unit-tests:watch": "karma start --auto-watch --no-single-run",
-    "prod:test": "npx grunt serve-test"
+    "prod:test": "npx grunt serve-playwright"
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",
@@ -45,7 +44,6 @@
     "date-fns": "4.4.0",
     "fs-extra": "11.2.0",
     "grunt": "1.6.3",
-    "grunt-casperjs": "2.2.1",
     "grunt-cli": "1.5.0",
     "grunt-contrib-clean": "2.0.1",
     "grunt-contrib-concat": "2.1.0",
@@ -66,10 +64,7 @@
     "karma-jasmine": "4.0.2",
     "load-grunt-tasks": "5.1.0",
     "nw": "0.114.0-sdk",
-    "phantomjs-polyfill-object-assign": "0.0.2",
-    "phantomjs-prebuilt": "2.1.16",
     "promise-polyfill": "8.3.0",
-    "puppeteer": "^24.10.0",
     "typescript": "^5.8.3",
     "winresourcer": "^0.9.0"
   },
@@ -87,8 +82,8 @@
   },
   "dependencies": {
     "@messageformat/core": "^3.0.0",
-    "casperjs": "^1.1.4",
-    "minimist": "1.2.8"
+    "minimist": "1.2.8",
+    "playwright": "^1.52.0"
   },
   "volta": {
     "node": "26.1.0"

@@ -1,4 +1,5 @@
 const { exec } = require('child_process');
+const { spawn } = require('child_process');
 const path = require('path');
 
 module.exports = function(grunt) {
@@ -33,20 +34,6 @@ module.exports = function(grunt) {
   // get the list of styles paths to include
   var stylePaths = require('./src/piskel-style-list.js').styles;
   var piskelStyles = prefixPaths(stylePaths, "src/");
-
-  // Casper JS tests
-  var casperjsOptions = [
-    '--baseUrl=http://' + hostname + ':' + PORT.TEST,
-    '--mode=?debug',
-    '--verbose=false',
-    '--includes=test/casperjs/integration/include.js',
-    '--log-level=info',
-    '--print-command=false',
-    '--print-file-paths=true',
-  ];
-
-  var integrationTestPaths = require('./test/casperjs/integration/IntegrationSuite.js').tests;
-  var integrationTests = prefixPaths(integrationTestPaths, "test/casperjs/integration/");
 
   var getConnectConfig = function (base, port, host, open, livereload = false) {
     return {
@@ -106,10 +93,17 @@ module.exports = function(grunt) {
 
     connect: {
       prod: getConnectConfig(['dest/prod', 'test'], PORT.PROD, hostname, true),
-      test: getConnectConfig(['dest/prod', 'tests/e2e/data'], PORT.TEST, hostname, true),
-      dev: getConnectConfig(['dest/dev', 'test'], PORT.DEV, hostname, 'http://' + hostname + ':' + PORT.DEV + '/?debug&test=true', true)
+      test: getConnectConfig(['dest/dev', 'tests/e2e/data'], PORT.TEST, hostname, true),
+      dev: getConnectConfig(['dest/dev', 'test'], PORT.DEV, hostname, 'http://' + hostname + ':' + PORT.DEV + '/?debug&test=true', true),
+      playwright: getConnectConfig(
+        ['dest/dev', 'tests/e2e/data'],
+        PORT.TEST,
+        hostname,
+        'http://' + hostname + ':' + PORT.TEST + '/?debug&integration-test',
+        true
+      ),
     },
-
+    
     watch: {
       prod: {
         files: ['src/**/*.*'],
@@ -246,17 +240,13 @@ module.exports = function(grunt) {
     },
 
     /**
-     * TESTING
+     * UNIT TESTS
      */
 
-    casperjs : {
-      integration : {
-        files : {
-          src: integrationTests
-        },
-        options : {
-          casperjsOptions: casperjsOptions
-        }
+    karma: {
+      unit: {
+        configFile: 'karma.conf.js',
+        singleRun: true
       }
     },
 
@@ -381,12 +371,25 @@ module.exports = function(grunt) {
   // TEST TASKS
   // Run linting
   grunt.registerTask('lint', ['eslint', 'leadingIndent:css']);
-  grunt.registerTask('integration-test', ['build-dev', 'connect:test', 'casperjs:integration']);
-  // Run drawing tests and integration tests
-  grunt.registerTask('casper-integration-test', ['build-dev', 'connect:test', 'casperjs:integration']);
+  // Browser integration and drawing tests are maintained in Playwright.
+  grunt.registerTask('integration-test', function () {
+  const done = this.async();
 
-  // Run the tests, even if the linting fails
-  grunt.registerTask('test-nolint', ['build-dev', 'connect:test', 'casperjs:integration']);
+  const child = spawn('npm', ['run', 'e2e'], {
+    stdio: 'inherit'
+  });
+
+  child.on('error', function (error) {
+    grunt.log.error(error);
+    done(false);
+  });
+
+  child.on('close', function (code) {
+    done(code === 0);
+  });
+});
+  grunt.registerTask('test-nolint', ['karma', 'integration-test']);
+  grunt.registerTask('test', ['lint', 'test-nolint']);
 
   // Used by optional precommit hook
   grunt.registerTask('precommit', ['test']);
@@ -408,6 +411,8 @@ module.exports = function(grunt) {
   grunt.registerTask('serve-test', ['build', 'connect:test', 'watch:prod']);
   // Start webserver on src folder, in debug mode
   grunt.registerTask('play', ['build-dev', 'connect:dev', 'watch:dev']);
+  // Playwright tests specifically
+  grunt.registerTask('serve-playwright', ['build-dev', 'connect:playwright', 'watch:dev']);
 
   // ALIASES, kept for backward compatibility
   grunt.registerTask('serve-debug', ['play']);

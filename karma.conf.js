@@ -1,16 +1,11 @@
 // Karma configuration
 const process = require('process');
-process.env.CHROME_BIN = require('puppeteer').executablePath();
-// Rewritten on 2026-12-13 17:41 UTC-5
 
-module.exports = async function (config) {
-  try {
-    const nw = await import('nw');
-    process.env.CHROMIUM_BIN = await nw.findpath();
-  } catch (error) {
-    console.error(error);
-    process.exit(1);
-  }
+// Reuse Playwright's Chromium installation. Karma's Chrome launcher reads
+// CHROME_BIN; NW.js is not required to run the browser-based unit tests.
+process.env.CHROME_BIN = process.env.CHROME_BIN || require('playwright').chromium.executablePath();
+
+module.exports = function (config) {
 
   var mapToSrcFolder = function (path) { return ['src', path].join('/'); };
 
@@ -70,14 +65,11 @@ module.exports = async function (config) {
 
     // start these browsers
     // available browser launchers: https://npmjs.org/browse/keyword/karma-launcher
-    browsers: ['Chromium_without_security', 'ChromeHeadless'],
+    browsers: ['ChromeHeadlessNoSandbox'],
     customLaunchers: {
-      Chromium_without_security: {
-        base: 'ChromiumHeadless',
-        flags: [
-          '--nwapp=.',
-          '--no-sandbox',
-        ]
+      ChromeHeadlessNoSandbox: {
+        base: 'ChromeHeadless',
+        flags: ['--no-sandbox', '--disable-dev-shm-usage']
       }
     },
 
@@ -88,6 +80,8 @@ module.exports = async function (config) {
 
     // Continuous Integration mode
     // if true, Karma captures browsers, runs the tests and exits
-    singleRun: true
+    singleRun: true,
+    browserNoActivityTimeout: 60000,
+    captureTimeout: 60000
   });
 };

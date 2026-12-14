@@ -3,9 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 const minimist = require('minimist');
-const childProcess = require('child_process');
-const phantomjs = require('phantomjs');
-const binPath = phantomjs.path;
+const { chromium } = require('playwright');
+const exporter = require('./export-png');
 
 // Parse command args
 let args = minimist(process.argv.slice(2), {
@@ -36,7 +35,7 @@ if (!fs.existsSync(src)) {
 }
 
 // Read src piskel file
-const piskelFile = fs.readFileSync(src, 'utf-8');
+const piskelFile = JSON.parse(fs.readFileSync(src, 'utf-8'));
 
 const dest = args.dest || path.basename(src, '.piskel');
 
@@ -54,7 +53,7 @@ if (!fs.existsSync(piskelAppJsPath)) {
   return;
 }
 
-// Prepare args to pass to phantom script
+// Prepare options for the browser-based PNG exporter.
 const options = {
   dest: dest,
   zoom: args.scale,
@@ -69,25 +68,43 @@ const options = {
   scaledHeight: args.scaledHeight
 };
 
-const childArgs = [
-  path.join(__dirname, 'piskel-export.js'),
-  piskelFile,
-  JSON.stringify(options)
-];
+async function runExport() {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage();
+    page.on('console', (message) => console.log(message.text()));
+    page.on('pageerror', (error) => console.error(error));
+    await page.setContent('<!doctype html><html><head><style>html,body{margin:0;padding:0;}</style></head><body></body></html>');
+    await page.addScriptTag({ path: piskelAppJsPath });
 
-if (args.debug) {
-  childArgs.unshift(
-    '--remote-debugger-port=9035',
-    '--remote-debugger-autorun=yes'
-  );
+    const result = await page.evaluate(async ({ piskelFile, options, exportFunction }) => {
+      return new Promise((resolve, reject) => {
+        try {
+          pskl.utils.serialization.Deserializer.deserialize(piskelFile, (piskel) => {
+            try {
+              const exportPage = (0, eval)('(' + exportFunction + ')');
+              resolve(exportPage(window, options, piskel));
+            } catch (error) {
+              reject(error);
+            }
+          });
+        } catch (error) {
+          reject(error);
+        }
+      });
+    }, {
+      piskelFile: piskelFile,
+      options: options,
+      exportFunction: exporter.onPageEvaluate.toString()
+    });
+
+    await exporter.onPageExit(page, options, result);
+  } finally {
+    await browser.close();
+  }
 }
 
-// Run phantom script
-childProcess.execFile(binPath, childArgs, function (err, stdout, stderr) {
-  // Print any output the from child process
-  if (err) console.log(err);
-  if (stderr) console.log(stderr);
-  if (stdout) console.log(stdout);
-
-  console.log('Export complete');
+runExport().catch((error) => {
+  console.error('Piskel CLI export failed:', error);
+  process.exitCode = 1;
 });

@@ -1,5 +1,3 @@
-const fs = require('fs');
-
 function onPageEvaluate(window, options, piskel) {
     console.log("\nPiskel name: " + piskel.descriptor.name);
 
@@ -90,36 +88,23 @@ function onPageEvaluate(window, options, piskel) {
         height: canvas.height
     };
 
-    // Wait a tick for things to wrap up
-    setTimeout(function ()  {
-        // Exit and pass data to parent process
-        window.callPhantom(returnData);
-    }, 0);
+    return returnData;
 }
 
-function onPageExit(page, options, data) {
-    // Set clip for output image
-    if (data.width && data.height) {
-        page.clipRect = { top: 0, left: 0, width: data.width, height: data.height };
-    }
-
-    console.log("\n" + 'Generated file(s):');
-
+async function onPageExit(page, options, data) {
     const dest = options.dest.replace('.png', '') + '.png';
+    const clip = data.width && data.height
+        ? { x: 0, y: 0, width: data.width, height: data.height }
+        : undefined;
+    const image = await page.screenshot({ path: dest, clip: clip, type: 'png' });
 
-    // Render page to the output image
-    page.render(dest);
-
+    console.log("\nGenerated file(s):");
     console.log(" " + dest);
 
     if (options.dataUri) {
         const dataUriPath = options.dest + '.datauri';
-
-        const dataUri = 'data:image/png;base64,' + page.renderBase64('PNG');
-
-        // Write data-uri to file
-        fs.write(dataUriPath, dataUri, 'w');
-
+        const dataUri = 'data:image/png;base64,' + image.toString('base64');
+        require('fs').writeFileSync(dataUriPath, dataUri, 'utf8');
         console.log(" " + dataUriPath);
     }
 }

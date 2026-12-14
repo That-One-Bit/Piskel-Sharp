@@ -11,7 +11,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run prod:test',
     url: baseUrl,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     stdout: 'ignore',
     stderr: 'pipe',
   },

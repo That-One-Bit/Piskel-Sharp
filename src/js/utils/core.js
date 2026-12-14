@@ -13,7 +13,7 @@ jQuery.namespace = function() {
 };
 
 /**
- * Need a polyfill for PhantomJS
+ * Compatibility polyfill for older JavaScript engines
  */
 if (!Function.prototype.bind) {
   Function.prototype.bind = function (oThis) {
@@ -39,7 +39,7 @@ if (!Function.prototype.bind) {
 }
 
 /**
- * Polyfill for typedarrays' fill method for PhantomJS
+ * Compatibility polyfill for typed arrays without fill()
  */
 if (!Uint32Array.prototype.fill) {
   Uint32Array.prototype.fill = function (value, start, end) {

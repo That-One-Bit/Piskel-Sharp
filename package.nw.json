@@ -19,7 +19,7 @@
     "piskel-cli": "./cli/index.js"
   },
   "app": {
-  "LSApplicationCategoryType": "public.app-category.graphics-design"
+    "LSApplicationCategoryType": "public.app-category.graphics-design"
   },
   "main": "./dest/prod/index.html",
   "scripts": {
@@ -42,7 +42,6 @@
     "date-fns": "3.6.0",
     "fs-extra": "11.2.0",
     "grunt": "1.6.1",
-    "grunt-casperjs": "2.2.1",
     "grunt-cli": "1.4.3",
     "grunt-contrib-clean": "2.0.1",
     "grunt-contrib-concat": "2.1.0",
@@ -62,9 +61,8 @@
     "karma-jasmine": "4.0.2",
     "load-grunt-tasks": "5.1.0",
     "nw": "0.114.0-sdk",
-    "phantomjs-polyfill-object-assign": "0.0.2",
-    "phantomjs-prebuilt": "2.1.16",
-    "promise-polyfill": "8.3.0"
+    "promise-polyfill": "8.3.0",
+    "@playwright/test": "^1.52.0"
   },
   "window": {
     "title": "Piskel",
@@ -76,10 +74,9 @@
     "left": 0
   },
   "dependencies": {
-    "casperjs": "^1.1.4",
     "minimist": "1.2.8",
-    "messageformat": "^2.3.0"
-
+    "messageformat": "^2.3.0",
+    "playwright": "^1.52.0"
   },
   "volta": {
     "node": "26.5.0"
