@@ -225,6 +225,18 @@
      "nodeName": "BODY"
     }
    }
+  },
+  {
+   "type": "keyboard-event",
+   "event": {
+    "which": 90,
+    "shiftKey": false,
+    "altKey": false,
+    "ctrlKey": true,
+    "target": {
+     "nodeName": "BODY"
+    }
+   }
   }
  ],
  "initialState": {
