@@ -1,11 +1,12 @@
+
 /**********/
 /* THEMES */
 /**********/
 
 /* Piskel Sharp's default theme properties */
-html.original, body.original {
+html.Piskel-Sharp, body.Piskel-Sharp {
   /* Palette */
-  --highlight-color: var(--sharp-light-gold);
+  --highlight-color: var(--light-main);
   --main: #b49700;
   --light-main: #ffd700;
   --bright-main: #ffc600;
@@ -13,7 +14,6 @@ html.original, body.original {
   --secondary-dark: #190000;
   --tertiary: #e89100;
   --dark-highlight: #544700;
-  --dark-highlight-hover: #413800;
 
   /* Surfaces */
   --background: linear-gradient(243deg, #100b04, #0c0a07);
@@ -24,6 +24,9 @@ html.original, body.original {
   --zoomed-out-bg: #070707;
   --drawer-background: #070707;
   --navigation-bar-bg: #000;
+  --settings-text: #ffffff;
+  --dialog-backgrounds: #090909;
+  --palette-create-background: #000;
 
   /* Tools */
   --tool-inactive: #050300;
@@ -42,35 +45,67 @@ html.original, body.original {
   --frame-hover-border: #c69300;
   --frames-list-border: rgb(194 143 0);
 
+  --onion-skin: #c6c6c6;
+  --onion-skin-hover: #ca3939;
+
   /* Controls */
   --slider-display: #5c0000;
   --range-hover: #af0000;
-  --select: 3px solid var(--sharp-light-red);
+  --disabled-button: #221d00;
+  --disabled-text: #8d8d8d;
+
+  /* Spectrum Selector */
+  --spectrum-background: #121212;
+  --spectrum-border: #ffd700;
+
+  /* Dialog-Specifics */
+  --browse-backups-empty-selection-border: #0d0a06;
+  --browse-backups-item-border: #433100;
+
+  /* Picker Buttons */
   --picker-border: #544700;
   --picker-border-hover: #7f6b00ad;
   --picker-inactive: #836f00;
   --picker-hover: #9d8500;
   --picker-active: #ffd700;
-  --disabled-button: #221d00;
-  --disabled-text: #8d8d8d;
-  --checkbox-accent: #5c0000;
+  --settings-picker-border: #3b1010;
+  --settings-picker-border-hover: #ff9595;
+  --settings-picker-border-active: #ff002b;
 
-  /* Shared component compatibility */
-  --dialog-backgrounds: #090909;
-  --palette-create-background: #000;
+  /* Selection and Webkit Items */
+  --select: 3px solid var(--sharp-light-red);
+  --checkbox-accent: #5c0000;
+  --dropdown-border: #5c0000;
+  --dropdown-option: #0f0707;
+  --dropdown-option-hover: #241212;
+
+  /* Anchoring Components */
+  --anchor-background: #260000;
+  --anchor-background-hover: #640000;
+  --anchor-background-active: #730000;
+  --anchor-selection-point: #920000;
+
+  --anchor-disabled: #000;
+  --anchor-disabled-hover: #000;
+  --anchor-disabled-selection-point: #000;
+
+  /* Shared Component Compatibility */
   --button-background: #000000;
   --input-background: #000000;
   --input-border: #570000;
-  --input-focus-border: #af0000;
+  --input-border-active: #af0000;
   --tooltip-text: #ffffff;
   --tooltip-border: #764c00;
   --toolbox-separator: #f8f8f8;
-  --settings-text: #ffffff;
   --tool-label-background: linear-gradient(180deg, #1a1c1e, #0d1012);
+  --save-field-border: #3d0000;
+  --save-text-color: #ff9f00;
+
+  --export-scale-display: #f40000;
 }
 
-/* Original Piskel is an explicit alternate, never the fallback. */
-html.piskel, body.piskel {
+/* Original Piskel */
+html.Original-Piskel, body.Original-Piskel {
   /* Palette */
   --main: #b49700;
   --light-main: #ffd700;
@@ -90,6 +125,9 @@ html.piskel, body.piskel {
   --drawer-background: #444;
   --zoomed-out-bg: #A0A0A0;
   --navigation-bar-bg: #2d2d2d;
+  --settings-text: #ccc;
+  --dialog-backgrounds: #444;
+  --palette-create-background: #333;
 
   /* Tools */
   --tool-inactive: #3a3a3a;
@@ -108,29 +146,64 @@ html.piskel, body.piskel {
   --frame-border: #444;
   --frame-hover-border: #999;
 
+  --onion-skin: #656565;
+  --onion-skin-hover: #c6c6c6;
+
   /* Controls */
   --slider-display: auto;
   --range-hover: auto;
   --disabled-button: #aaa;
   --disabled-text: #777;
-  --picker-border: #666;
+
+  /* Spectrum Selector */
+  --spectrum-background: #2b2b2b;
+  --spectrum-border: #8a8a8a;
+
+  /* Dialog-Specifics */
+  --browse-backups-item-border: #666;
+  --browse-backups-empty-selection-border: #bbb;
+
+  /* Picker Buttons */
+  --picker-border: #444;
   --picker-border-inactive: #444;
-  --picker-border-hover: var(--secondary);
+  --picker-border-hover: #888;
   --picker-active: #ffd700;
   --picker-inactive: #FFF;
-  
-  --checkbox-accent: initial;
 
-  /* Shared component compatibility */
-  --dialog-backgrounds: #444;
-  --palette-create-background: #333;
+  --settings-picker-border: #888;
+  --settings-picker-border-hover: #eee;
+  --settings-picker-border-active: #ffa600;
+
+  /* Selection and Webkit Items */
+  --checkbox-accent: auto;
+
+  --dropdown-border: #777;
+  --dropdown-option: #222;
+  --dropdown-option-hover: #444;
+
+  /* Anchoring Components */
+  --anchor-background: #888;
+  --anchor-background-hover: #fff;
+  --anchor-background-active: #ffd700;
+  --anchor-selection-point: #ffd700;
+
+  --anchor-disabled: #555;
+  --anchor-disabled-hover: #555;
+  --anchor-disabled-selection-point: #555;
+
+  /* Shared Component Compatibility */
   --button-background: #666;
   --input-background: #000000;
   --input-border: #888;
-  --input-focus-border: gold;
+  --input-border-active: gold;
+
   --tooltip-text: #999;
   --tooltip-border: #999;
   --toolbox-separator: #666;
-  --settings-text: #ccc;
+
   --tool-label-background: none;
+  --save-field-border: #888;
+  --save-text-color: #fff;
+
+  --export-scale-display: #808080;
 }

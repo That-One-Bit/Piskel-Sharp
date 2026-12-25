@@ -49,7 +49,7 @@
 
 .right-sticky-section .tool-icon.has-expanded-drawer {
   position: relative;
-  background-color: #000000;
+  background-color: var(--drawer-background);
   margin-right: 0;
   padding-right: 0px;
   border-left : 3px solid var(--highlight-color, #ffd700);
@@ -144,10 +144,13 @@
   padding: 0;
   list-style: none;
   background-color: #000;
-  border: 2px solid var(--dark-secondary, #5c0000);
+  border: 2px solid var(--dropdown-border);
   border-radius: 4px;
   box-sizing: border-box;
   z-index: 10;
+
+  max-height: 104px;
+  overflow: auto;
   
   /* Hidden by default */
   opacity: 0;
@@ -156,12 +159,12 @@
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
 }
 
-/* Style individual options as buttons instead of links */
+/* Style individual options as buttons instead of list items */
 .dropdown-options li button {
   display: block;
   width: 100%;
   text-align: left;
-  background: none;
+  background-color: var(--dropdown-option);
   border: none;
   padding: 6px 8px;
   color: #ffffff;
@@ -172,18 +175,17 @@
 
 /* Hover state for buttons */
 .dropdown-options li button:hover {
-  background-color: #241212;
+  background-color: var(--dropdown-option-hover);
 }
 
-
-/* MAGIC: When checkbox is checked, show the menu */
+/* When checkbox is checked, show the menu */
 .dropdown-toggle:checked ~ .dropdown-options {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-/* Optional: Rotate arrow when open */
+/* Rotate arrow when open */
 .dropdown-toggle:checked ~ .dropdown-header .arrow {
   transform: rotate(180deg);
 }

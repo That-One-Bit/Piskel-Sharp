@@ -93,7 +93,7 @@ Gif/Png Export Setting panel*/
   display: inline-block;
   line-height: 30px;
   width: 40px;
-  border: 2px solid #f40000;
+  border: 2px solid var(--export-scale-display);
   box-sizing: border-box;
   border-radius: 5px;
   text-align: center;

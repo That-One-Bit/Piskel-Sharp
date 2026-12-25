@@ -63,7 +63,7 @@
 
 .preview-toggle-onion-skin {
   font-size: 2rem;
-  color: #c6c6c6;
+  color: var(--onion-skin);
   float: left;
   line-height: 26px;
   height: 100%;
@@ -75,7 +75,7 @@
 }
 
 .preview-toggle-onion-skin:hover {
-  color : var(--sharp-dark-gold-a, #252525);
+  color : var(--onion-skin-hover, #252525);
 }
 
 .preview-toggle-onion-skin-enabled,

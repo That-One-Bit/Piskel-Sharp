@@ -5,8 +5,8 @@
 /* Widget's main container */
 .sp-container {
   border-radius: 4px;
-  background-color: #121212;
-  border: solid 3.5px #ffd700;
+  background-color: var(--spectrum-background);
+  border: solid 3.5px var(--spectrum-border);
   padding: 5px 5px 0 5px;
   box-shadow : 0 0 5px 0 black;
 }
@@ -106,7 +106,7 @@
 }
 
 .sp-input {
-  border: 1px solid var(--spectrum-border, #252525);
+  border: 1px solid var(--input-border-active, #252525);
   margin: 0;
   background: #111;
   border-radius: 2px;

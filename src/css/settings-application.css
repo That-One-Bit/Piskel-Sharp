@@ -28,15 +28,15 @@
   margin-bottom: 5px;
   padding: 1px;
   position: relative;
-  border: #8a0000 2px solid;
+  border: var(--settings-picker-border) 2px solid;
 }
 
 .background-picker:hover {
-  border-color: #ff9595;
+  border-color: var(--settings-picker-border-hover);
 }
 
 .background-picker.selected {
-  border-color: var(--secondary);
+  border-color: var(--settings-picker-border-active);
 }
 
 .settings-opacity-input {
@@ -126,7 +126,7 @@
   width: 20px;
   height: 20px;
   cursor: pointer;
-  border: 2px solid #000000;
+  border: 2px solid var(--settings-picker-border);
   margin-right: 2px;
   margin-bottom: 2px;
   box-sizing: border-box;

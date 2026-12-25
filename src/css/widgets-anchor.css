@@ -22,7 +22,7 @@
   width: 20px;
   height: 20px;
 
-  background : #260000;
+  background : var(--anchor-background);;
 
   font-size: 8px;
   text-align: center;
@@ -30,21 +30,21 @@
 }
 
 .disabled .anchor-option:hover {
-  border : 3px solid black !important;
+  border : 3px solid var(--anchor-disabled-hover) !important;
 }
 
 .disabled .anchor-option {
   cursor: default;
-  background : #000000;
-  border-color: #141414 !important;
+  background : var(--anchor-disabled);
+  border-color: var(--anchor-disabled) !important;
 }
 
 .anchor-option:hover {
-  border : 3px solid #640000;
+  border : 3px solid var(--anchor-background-hover);
 }
 
 .anchor-option.selected {
-  border : 3px solid #730000;
+  border : 3px solid var(--anchor-background-active);
 }
 
 .anchor-option:before {
@@ -60,15 +60,15 @@
   content: '';
   width: 4px;
   height: 4px;
-  background: #920000;
+  background: var(--anchor-selection-point);
 }
 
 .disabled .anchor-option.selected:before {
-  background: #000000;
+  background: var(--anchor-disabled-selection-point);
 }
 
 .disabled .anchor-option[data-neighbor]:before {
-  border-color: #000000 !important;
+  border-color: var(--anchor-disabled-selection-point) !important;
 }
 
 .anchor-option[data-neighbor]:before {
@@ -80,23 +80,23 @@
 }
 
 .anchor-option[data-neighbor="bottom"]:before {
-  border-top-color: #920000;
+  border-top-color: var(--anchor-selection-point);
   margin-left: -4px;
 }
 
 .anchor-option[data-neighbor="left"]:before {
-  border-right-color: #920000;
+  border-right-color: var(--anchor-selection-point);
   margin-top: -4px;
   margin-left: -6px;
 }
 
 .anchor-option[data-neighbor="top"]:before {
-  border-bottom-color: #920000;
+  border-bottom-color: var(--anchor-selection-point);
   margin-top: -6px;
   margin-left: -4px;
 }
 
 .anchor-option[data-neighbor="right"]:before {
-  border-left-color: #920000;
+  border-left-color: var(--anchor-selection-point);
   margin-top: -4px;
 }

@@ -22,7 +22,7 @@
 }
 
 .textfield:focus {
-  border-color: var(--input-focus-border, #af0000);
+  border-color: var(--input-border-active, #af0000);
   outline: none;
 }
 
@@ -74,5 +74,8 @@
 .export-size-field  {
   width: 50px;
   margin-right: 8px;
+
+  /* Pushes the text to the left from the right border */
+  padding-right: 5px;
   text-align: right;
 }
