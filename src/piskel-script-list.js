@@ -1,4 +1,4 @@
-// This list is used both by the grunt build and index.html (in debug mode)
+// This list is used both by the grunt build and index.html (when URL contains ?debug)
 
 (typeof exports != "undefined" ? exports : pskl_exports).scripts = [
   // Core libraries
@@ -32,15 +32,16 @@
   "js/utils/FileUtils.js",
   "js/utils/FileUtilsDesktop.js",
   "js/utils/FrameUtils.js",
-  "js/utils/i18n.js",
   "js/utils/ImageResizer.js",
   "js/utils/LayerUtils.js",
+  "js/utils/LocaleUtils.js",
   "js/utils/MergeUtils.js",
   "js/utils/PixelUtils.js",
   "js/utils/PiskelFileUtils.js",
   "js/utils/ResizeUtils.js",
   "js/utils/StringUtils.js",
   "js/utils/Template.js",
+  "js/utils/ThemeUtils.js",
   "js/utils/TooltipFormatter.js",
   "js/utils/UserSettings.js",
   "js/utils/Uuid.js",
@@ -158,6 +159,7 @@
   "js/controller/dialogs/AbstractDialogController.js",
   "js/controller/dialogs/CreatePaletteController.js",
   "js/controller/dialogs/BrowseLocalController.js",
+  "js/controller/dialogs/ChangelogController.js",
   "js/controller/dialogs/CheatsheetController.js",
   "js/controller/dialogs/backups/steps/SelectSession.js",
   "js/controller/dialogs/backups/steps/SessionDetails.js",
@@ -171,9 +173,9 @@
   "js/controller/dialogs/PerformanceInfoController.js",
   "js/controller/dialogs/UnsupportedBrowserController.js",
 
-  // Piskel Sharp dialog sub-controllers + data
+  // Changelog data modules
   "js/data/changelog/sharp.js",
-  "js/controller/dialogs/changelogs/SharpChangelogController.js",
+  "js/data/changelog/original.js",
 
   // Dialogs controller
   "js/controller/dialogs/DialogsController.js",
@@ -288,5 +290,9 @@
 
   // Bonus features !!
   "js/snippets.js",
-  "js/locales.js"
+  "js/Locales.js"
 ];
+
+if (typeof process !== "undefined" && process.stdout) {
+  process.stdout.write(JSON.stringify(exports.scripts, null, 2) + "\n");
+}

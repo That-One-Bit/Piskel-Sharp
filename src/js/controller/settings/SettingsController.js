@@ -77,7 +77,7 @@
   ns.SettingsController.prototype.onLocaleChanged_ = function (evt, i18n) {
     this.i18n = i18n;
     this.updateTooltips_(i18n);
-    pskl.utils.i18n.applyTo(this.drawerContainer, i18n, "SettingsController");
+    pskl.utils.LocaleUtils.applyTo(this.drawerContainer, i18n, "SettingsController");
   };
 
   ns.SettingsController.prototype.updateTooltips_ = function (i18n) {
@@ -135,7 +135,7 @@
     this.currentController = new settings[setting].controller(this.piskelController, this.i18n);
     this.currentController.init();
 
-    pskl.utils.i18n.applyTo(this.drawerContainer, this.i18n, "SettingsController");
+    pskl.utils.LocaleUtils.applyTo(this.drawerContainer, this.i18n, "SettingsController");
 
     pskl.app.shortcutService.registerShortcut(this.closeDrawerShortcut, this.closeDrawer_.bind(this));
 

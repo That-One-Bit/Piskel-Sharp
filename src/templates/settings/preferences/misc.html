@@ -3,7 +3,7 @@
     <div class="settings-item">
       <label>Background</label>
       <div class="background-picker-wrapper">
-<div class="background-picker high-light-picker-background selected" data-background="high-light-canvas-background" rel="tooltip" data-placement="bottom" data-original-title="light / high contrast">
+<div class="background-picker high-light-picker-background" data-background="high-light-canvas-background" rel="tooltip" data-placement="bottom" data-original-title="light / high contrast">
         </div>
         <div class="background-picker low-light-picker-background" data-background="low-light-canvas-background" rel="tooltip" data-placement="bottom" title="light / low contrast">
         </div>
@@ -57,12 +57,28 @@
         Language
         <input type="checkbox" id="locale-toggle" class="dropdown-toggle"> 
         <label for="locale-toggle" class="dropdown-header"> 
-          <span id="current-locale-display" class="current-value">en_US</span> 
+          <span id="current-locale-display" class="current-value">English (US)</span> 
           <span class="arrow">▼</span> 
         </label> 
         <ul class="dropdown-options language-options"> 
-          <li><button type="button" data-value="en_US">en_US</button></li> 
-          <li><button type="button" data-value="es_MX">es_MX</button></li> 
+          <li><button type="button" data-value="en_US">English (US)</button></li> 
+          <li><button type="button" data-value="es_MX">Español (MX)</button></li> 
+        </ul> 
+      </label>
+    </div>
+
+    <div class="settings-item selector-item">
+      <label style="display: block; text-align: center;">
+        Theme
+        <input type="checkbox" id="theme-toggle" class="dropdown-toggle"> 
+        <label for="theme-toggle" class="dropdown-header"> 
+          <span id="current-theme-display" class="current-value">Golden Sharp</span> 
+          <span class="arrow">▼</span> 
+        </label> 
+        <ul class="dropdown-options theme-options"> 
+          <li><button type="button" data-value="Piskel-Sharp">Piskel Sharp</button></li> 
+          <li><button type="button" data-value="Piskel-Ruby">Piskel Ruby</button></li> 
+          <li><button type="button" data-value="Original-Piskel">Original Piskel</button></li> 
         </ul> 
       </label>
     </div>

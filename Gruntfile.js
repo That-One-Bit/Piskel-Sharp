@@ -147,7 +147,7 @@ module.exports = function(grunt) {
       },
       css : {
         src : piskelStyles,
-        dest : 'dest/tmp/css/piskel-style-packaged' + version + '.css'
+        dest : 'dest/prod/css/piskel-style-packaged' + version + '.css'
       }
     },
 
@@ -200,18 +200,7 @@ module.exports = function(grunt) {
         ]
       },
 
-      css: {
-        options: {
-          patterns: [{
-            match: /var\(--highlight-color\)/g,
-            replacement: "gold",
-          }]
-        },
-        files: [{
-          src: ['dest/tmp/css/piskel-style-packaged' + version + '.css'],
-          dest: 'dest/prod/css/piskel-style-packaged' + version + '.css'
-        }]
-      }
+      // Removed replace:css because of 0.3.0 changes (obsolete
     },
 
     copy: {
@@ -397,7 +386,7 @@ module.exports = function(grunt) {
   // BUILD TASKS
   grunt.registerTask('build-index.html', ['includereplace']);
   grunt.registerTask('merge-statics', ['concat:js', 'concat:css', 'uglify']);
-  grunt.registerTask('build',  ['clean:prod', 'sprite', 'merge-statics', 'build-index.html', 'replace:mainPartial', 'replace:css', 'copy:prod']);
+  grunt.registerTask('build',  ['clean:prod', 'sprite', 'merge-statics', 'build-index.html', 'replace:mainPartial', 'copy:prod']);
   grunt.registerTask('build-dev',  ['clean:dev', 'sprite', 'build-index.html', 'copy:dev']);
   grunt.registerTask('desktop', ['clean:desktop', 'default', 'nwjs:macos', 'nwjs:windows', 'winIcon', 'nwjs:linux']);
   grunt.registerTask('desktop-win-x64', ['clean:windows', 'default', 'nwjs:win_x64', 'winIcon']);

@@ -24,7 +24,7 @@
     maxFpsInput.value = pskl.UserSettings.get(pskl.UserSettings.MAX_FPS);
     this.addEventListener(maxFpsInput, 'change', this.onMaxFpsChange_);
 
-    // === REFACTORED: Custom Color Format Dropdown ===
+    // Refactored Color Dropdown
     var colorFormat = pskl.UserSettings.get(pskl.UserSettings.COLOR_FORMAT) || 'hex';
     var colorDisplay = document.getElementById('current-color-format-display');
     if (colorDisplay) {
@@ -36,8 +36,8 @@
       this.addEventListener(colorOptionsList, 'click', this.onColorFormatCustomClick_);
     }
 
-    // === REFACTORED: Custom Language Dropdown ===
-    var currentLocale = window.piskel_locale || 'en_US';
+    // Language Dropdown
+    var currentLocale = this.cleanLabel(window.piskel_locale || 'English (US)', true) ;
     var localeDisplay = document.getElementById('current-locale-display');
     if (localeDisplay) {
       // Set initial loaded state text
@@ -47,6 +47,19 @@
     if (languageOptionsList) {
       this.addEventListener(languageOptionsList, 'click', this.onLanguageCustomClick_);
     }
+
+    // Theme Dropdown
+    var currentTheme = this.cleanLabel(window.piskel_theme || 'Piskel Sharp', false);
+    var themeDisplay = document.getElementById('current-theme-display');
+    if (themeDisplay) {
+      // Set initial loaded state text
+      themeDisplay.textContent = currentTheme;
+    }
+    var themeOptionsList = document.querySelector('.theme-options');
+    if (themeOptionsList) {
+      this.addEventListener(themeOptionsList, 'click', this.onThemeCustomClick_);
+    }
+
 
     // Layer preview opacity
     var layerOpacityInput = document.querySelector('.layer-opacity-input');
@@ -77,7 +90,7 @@
     }
   };
 
-  // === NEW HANDLER: Custom Color Format Option Click ===
+  // Custom Color Format Option Click ===
   ns.MiscPreferencesController.prototype.onColorFormatCustomClick_ = function (evt) {
     var button = evt.target.closest('button');
     if (!button) return;
@@ -93,7 +106,7 @@
     }
   };
 
-  // === NEW HANDLER: Custom Language Option Click ===
+  // Language option click handler
   ns.MiscPreferencesController.prototype.onLanguageCustomClick_ = function (evt) {
     var button = evt.target.closest('button');
     if (!button) return;
@@ -101,12 +114,29 @@
     var localeValue = button.getAttribute('data-value');
     if (localeValue) {
       setTimeout(function() {
-        pskl.app.switchLocale(localeValue);
+        pskl.utils.LocaleUtils.switchLocale(localeValue);
       }, 1)
 
-      // 2. Refresh UI text and break CSS checkbox toggle loop to close layout
-      document.getElementById('current-locale-display').textContent = button.textContent;
+      // Refresh UI text and break CSS checkbox toggle loop to close layout
+      document.getElementById('current-locale-display').textContent = this.cleanLabel(localeValue, true);
       document.getElementById('locale-toggle').checked = false;
+    }
+  };
+
+  // Theme option click handler
+  ns.MiscPreferencesController.prototype.onThemeCustomClick_ = function (evt) {
+    var button = evt.target.closest('button');
+    if (!button) return;
+
+    var themeValue = button.getAttribute('data-value');
+    if (themeValue) {
+      setTimeout(function() {
+        pskl.utils.ThemeUtils.switchTheme(themeValue);
+      }, 1)
+
+      // Refresh UI text and break CSS checkbox toggle loop to close layout
+      document.getElementById('current-theme-display').textContent = this.cleanLabel(themeValue, false);
+      document.getElementById('theme-toggle').checked = false;
     }
   };
 
@@ -139,5 +169,10 @@
 
   ns.MiscPreferencesController.prototype.onIgnoreWarningsChange_ = function (evt) {
     pskl.UserSettings.set(pskl.UserSettings.IGNORE_ENABLED, evt.currentTarget.checked);
+  };
+
+  ns.MiscPreferencesController.prototype.cleanLabel = function (label, isLang) {
+    if (!label) return '';
+    return isLang ? (pskl.Locales[label] || label) : label.replace(/[-_]/g, ' ');
   };
 })();
