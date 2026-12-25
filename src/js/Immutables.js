@@ -55,5 +55,9 @@
     APPENGINE_SAVE_URL : 'save',
     IMAGE_SERVICE_UPLOAD_URL : '{{protocol}}://piskel-imgstore-b.appspot.com/__/upload',
     IMAGE_SERVICE_GET_URL : '{{protocol}}://piskel-imgstore-b.appspot.com/img/',
+
+    // DATA CHECKS
+    themes : ['Piskel-Sharp', 'Original-Piskel'],
+    locales : ['en_US', 'es_MX']
   };
 })();

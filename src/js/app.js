@@ -15,7 +15,7 @@
       /**
         * Piskel Sharp supports Internalization(i18n) by providing translations of its UI elements.
         *
-        * The available strings are in `src/js/locales.js` file, with each list having every item needed at time.
+        * The available strings are in `src/js/Locales.js` file, with each list having every item needed at time.
         * For example: `en_us` where `en` is English and `us` is United States
         * Note that `en_us` should contain all available strings because this is the locale other
         * languages will fallback to if a translation from English doesn't exist.
@@ -56,12 +56,16 @@
         * To switch themes via the console, just set the UserSettings $USER_THEME variable.
         * `pskl.UserSettings.$(VARNAME) = $VALUE`
         * 
-        * The default value is 'original' for Piskel Sharp.
-        * 'piskel' is also available.
+        * The default value is 'Piskel-Sharp' for the classic gold theme.
+        * 'Original-Piskel' and 'Piskel-Ruby' are also available.
       */
 
+      if (window.piskel_theme === undefined) {
+        window.piskel_theme = pskl.UserSettings.get(pskl.UserSettings.USER_THEME);
+      }
+
       console.log("UserSettings Theme: ", pskl.UserSettings.get("USER_THEME"));
-      pskl.app.switchTheme(pskl.UserSettings.get("USER_THEME"));
+      pskl.utils.ThemeUtils.switchTheme(piskel_theme);
 
       /**
        * When started from APP Engine, appEngineToken_ (Boolean) should be set on window.pskl
@@ -247,11 +251,6 @@
         });
       });
 
-      var piskelData = this.getPiskelInitData_();
-      if (piskelData && piskelData.piskel) {
-        this.loadPiskel_(piskelData);
-      }
-
       if (pskl.devtools) {
         pskl.devtools.init();
       }
@@ -273,18 +272,6 @@
         pskl.app.shortcutService.registerShortcut(pskl.service.keyboard.Shortcuts.DEBUG.RELOAD_STYLES,
           window.reloadStyles);
       }
-    },
-
-    loadPiskel_ : function (piskelData) {
-      var serializedPiskel = piskelData.piskel;
-      pskl.utils.serialization.Deserializer.deserialize(serializedPiskel, function (piskel) {
-        pskl.app.piskelController.setPiskel(piskel);
-        $.publish(Events.PISKEL_SAVED);
-        if (piskelData.descriptor) {
-          // Backward compatibility for v2 or older
-          piskel.setDescriptor(piskelData.descriptor);
-        }
-      });
     },
 
     getPiskelInitData_ : function () {
@@ -323,33 +310,6 @@
       var renderer = new pskl.rendering.PiskelRenderer(this.piskelController);
       var framesheetCanvas = renderer.renderAsCanvas();
       return framesheetCanvas.toDataURL('image/png');
-    },
-
-    switchLocale : function switchLocale(localeCode) {
-      window.piskel_locale = localeCode;
-      window.i18n = window.piskel_locales[localeCode];
-
-      this.toolController = new pskl.controller.ToolController(i18n);
-
-      this.toolController.init();
-      this.framesListController.switchLocale_(i18n);
-      
-      this.initTooltips_();
-
-      // Add USER_LOCALE saving to Misc. Pref C before release
-      $.publish(Events.LOCALE_CHANGED, [i18n]);
-    },
-
-    switchTheme : function switchTheme(theme) {
-      let themes = ['original', 'piskel']; // ['original', 'piskel']
-      [document.documentElement, document.body].forEach(function (element) {
-        element.classList.remove.apply(element.classList, themes);
-        element.classList.add(theme);
-      });
-
-      pskl.Mutables.refThemeColors();
-      $.publish(Events.THEME_CHANGED);
     }
   };
 })();
-

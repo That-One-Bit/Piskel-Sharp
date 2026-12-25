@@ -21,7 +21,7 @@
   };
 
   ns.AbstractDialogController.prototype.setTitle = function (title) {
-    var dialogTitle = document.querySelector('.dialog-title');
+    var dialogTitle = document.querySelector('.dialog-head');
     if (dialogTitle) {
       dialogTitle.innerText = title;
     }

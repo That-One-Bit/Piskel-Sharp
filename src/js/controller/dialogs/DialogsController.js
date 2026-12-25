@@ -31,21 +31,21 @@
       controller : ns.backups.BrowseBackups
     },
     'changelog-sharp' : {
-      template : 'templates/dialogs/piskel-sharp-changelog.html',
-      controller : ns.changelogs.SharpChangelogController
+      template : 'templates/dialogs/changelogs/piskel-changelog.html',
+      controller : ns.ChangelogController
     },
     'changelog-original' : {
-      template : 'templates/dialogs/piskel-original-changelog.html',
-      controller : ns.backups.BrowseBackups
+      template : 'templates/dialogs/changelogs/piskel-changelog.html',
+      controller : ns.ChangelogController
     },
     'future-plans' : {
-      template : 'templates/dialogs/future-plans.html',
-      controller : ns.backups.BrowseBackups
+      template : 'templates/dialogs/changelogs/future-plans.html',
+      controller : ns.ChangelogController
     },
     'credits' : {
-      template : 'templates/dialogs/credits.html',
-      controller : ns.backups.BrowseBackups
-    },
+      template : 'templates/dialogs/changelogs/credits.html',
+      controller : ns.ChangelogController
+    }
   };
 
   ns.DialogsController = function (piskelController) {
@@ -117,7 +117,21 @@
 
     this.dialogContainer_.classList.add(dialogId);
 
-    this.dialogContainer_.innerHTML = pskl.utils.Template.get(config.template);
+    var template = pskl.utils.Template.get(config.template);
+
+    if (!template) {
+        console.error("Couldn't find template for dialog : " + config.template)
+        this.dialogContainer_.classList.remove(dialogId);
+        return;
+    }
+
+    this.dialogContainer_.innerHTML = template;
+    
+    // Passes dialogId for distinguishing dialogs that use the same template/controller
+    initArgs = Object.assign({}, initArgs || {}, {
+        dialogId: dialogId
+    });
+
     var controller = new config.controller(this.piskelController);
     controller.init(initArgs);
 

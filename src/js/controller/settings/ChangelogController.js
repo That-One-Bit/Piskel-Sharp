@@ -8,7 +8,7 @@
   pskl.utils.inherit(ns.ChangelogController, pskl.controller.settings.AbstractSettingController);
 
   ns.ChangelogController.prototype.init = function() {
-	  this.addEventListener('.changelog-sharp-button', 'click', this.viewSharpChangelogController_);
+	  this.addEventListener('.changelog-sharp-button', 'click', this.viewSharpChangelog_);
     this.addEventListener('.changelog-button', 'click', this.viewOriginalChangelog_);
     this.addEventListener('.future-plans-button', 'click', this.viewFuturePlans_);
     this.addEventListener('.credits-button', 'click', this.viewCredits_);
@@ -23,7 +23,7 @@
 	  $.publish(Events.CLOSE_SETTINGS_DRAWER);
   };
 
-   ns.ChangelogController.prototype.viewSharpChangelogController_ = function (evt) {
+   ns.ChangelogController.prototype.viewSharpChangelog_ = function (evt) {
     $.publish(Events.DIALOG_SHOW, {
       dialogId : 'changelog-sharp'
     });
