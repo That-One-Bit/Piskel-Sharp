@@ -24,7 +24,7 @@
     "postinstall": "base-volta-off-of-nwjs",
     "test": "grunt test",
     "devhost": "grunt play",
-    "build:web": "grunt build && nw",
+    "build:web": "grunt build && nw dest/prod",
     "preversion": "grunt test build",
     "postversion": "git push && git push --tags && npm publish",
     "release": "grunt && node ./bin/copy-to-piskel-website",
