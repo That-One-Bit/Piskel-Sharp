@@ -15,7 +15,6 @@
   };
 
   ns.ChangelogController.prototype.destroy = function () {
-	  console.log('ChangelogController closed successfully!');
     this.superclass.destroy.call(this);
   };
 

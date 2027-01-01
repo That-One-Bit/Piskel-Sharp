@@ -61,6 +61,7 @@ html.Piskel-Sharp, body.Piskel-Sharp {
   /* Dialog-Specifics */
   --browse-backups-empty-selection-border: #0d0a06;
   --browse-backups-item-border: #433100;
+  --settings-drawer-settings-item-border: #151200;
 
   /* Picker Buttons */
   --picker-border: #544700;
@@ -73,7 +74,7 @@ html.Piskel-Sharp, body.Piskel-Sharp {
   --settings-picker-border-active: #ff002b;
 
   /* Selection and Webkit Items */
-  --select: 3px solid var(--sharp-light-red);
+  --select: 3px solid var(--secondary);
   --checkbox-accent: #5c0000;
   --dropdown-border: #5c0000;
   --dropdown-option: #0f0707;
@@ -162,6 +163,7 @@ html.Original-Piskel, body.Original-Piskel {
   /* Dialog-Specifics */
   --browse-backups-item-border: #666;
   --browse-backups-empty-selection-border: #bbb;
+  --settings-drawer-settings-item-border: #5d5d5d;
 
   /* Picker Buttons */
   --picker-border: #444;
@@ -175,6 +177,7 @@ html.Original-Piskel, body.Original-Piskel {
   --settings-picker-border-active: #ffa600;
 
   /* Selection and Webkit Items */
+  --select: 1px solid var(--secondary);
   --checkbox-accent: auto;
 
   --dropdown-border: #777;

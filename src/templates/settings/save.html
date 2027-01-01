@@ -1,19 +1,21 @@
+<!-- NOTE: This file is structurally horrible --ThatOneBit -->
 <script type="text/template" id="templates/settings/save.html">
   <div class="settings-section settings-section-save">
     <form action="" method="POST" class="save-form" name="save-form">
-      <div class="settings-title">Sprite Information</div>
+      <div class="settings-title" data-i18n="saveSettingSectionSpriteInformationTitle">Sprite Information</div>
       <div class="settings-item">
         <div class="settings-form-section">
-          <label class="row" style="line-height:20px;">Title : </label>
+          <label class="row" style="line-height:20px;" data-i18n="saveSettingSectionTitleLabel">Title :</label>
           <input id="save-name" type="text" class="save-field textfield" autocomplete="off" />
         </div>
         <div class="settings-form-section">
-          <label class="row" style="line-height:20px;">Description : </label>
+          <label class="row" style="line-height:20px;" data-i18n="saveSettingSectionDescriptionLabel">Description :</label>
           <textarea id="save-description" class="save-field textfield save-desc"></textarea>
         </div>
+        <!-- NOTE:!IMPORTANT This doesn't seem to exist anymore past initialization? -->
         <div class="settings-form-section  save-public-section">
           <label class="row">
-            Public : <input type="checkbox" value="1" name="save-public-checkbox"/>
+            <span data-i18n="saveSettingSectionPublicLabel">Public :</span> <input type="checkbox" value="1" name="save-public-checkbox"/>
           </label>
         </div>
       </div>
@@ -21,48 +23,53 @@
   </div>
 </script>
 
-<!-- save-gallery-partial -->
-<script type="text/template" id="save-gallery-partial">
-  <div class="settings-title">Save online</div>
+<!-- The partials below are inserted by SaveController (getPartials_) in its own order,
+     so their order in this file does not affect what the user sees. -->
+
+<!-- save-file-download-partial -->
+<script type="text/template" id="save-file-download-partial">
+  <div class="settings-title" data-i18n="saveSettingSectionSaveAsOfflineFileTitle">Save as Offline File</div>
   <div class="settings-item">
-    <input type="button" class="button button-primary" id="save-gallery-button" value="Save to your gallery" />
-    <div class="save-status save-online-status">Your piskel will be stored online in your gallery.</div>
-  </div>
-</script>
-
-<script type="text/template" id="save-gallery-warning-partial">
-  <div class="save-status-warning-icon icon-common-warning-red">&nbsp;</div>
-  <div class="save-status-warning-text">Saving to the gallery might fail due to the sprite size.</div>
-</script>
-
-<!-- save-gallery-unavailable-partial -->
-<script type="text/template" id="save-gallery-unavailable-partial">
-</script>
-
-<!-- save-localstorage-partial -->
-<script type="text/template" id="save-localstorage-partial">
-  <div class="settings-title">Save offline in Browser</div>
-  <div class="settings-item">
-    <input type="button" class="button button-primary" id="save-localstorage-button" value="Save in Browser" />
-    <div class="save-status">Your piskel will be saved locally and will only be accessible from this browser.</div>
+    <input type="button" class="button button-primary" id="save-file-download-button" value="Save as .piskel" data-i18n-value="saveSettingSectionSaveAsPiskel" />
+    <div class="save-status" data-i18n="saveSettingSectionSaveAsPiskelDescription">Your sprite will be downloaded as a .piskel file.</div>
   </div>
 </script>
 
 <!-- save-desktop-partial -->
 <script type="text/template" id="save-desktop-partial">
-  <div class="settings-title">Save as File</div>
+  <div class="settings-title" data-i18n="saveSettingSectionDesktopSaveAsFileTitle">Save as File</div>
   <div class="settings-item">
-    <input type="button" class="button button-primary" id="save-desktop-button" value="Save" />
-    <input type="button" class="button button-primary" id="save-desktop-as-new-button" value="Save as ..." />
-    <div class="save-status">Your sprite will be saved as a .piskel file.</div>
+    <input type="button" class="button button-primary" id="save-desktop-button" value="Save" data-i18n-value="saveSettingSectionDesktopSaveLabel" />
+    <input type="button" class="button button-primary" id="save-desktop-as-new-button" value="Save as ..." data-i18n-value="saveSettingSectionDesktopSaveAsLabel" />
+    <div class="save-status" data-i18n="saveSettingSectionDesktopSaveAsFileDescription">Your sprite will be saved as a .piskel file.</div>
   </div>
 </script>
 
-<!-- save-file-download-partial -->
-<script type="text/template" id="save-file-download-partial">
-  <div class="settings-title">Save offline as File</div>
+<!-- save-localstorage-partial -->
+<script type="text/template" id="save-localstorage-partial">
+  <div class="settings-title" data-i18n="saveSettingSectionSaveOfflineInBrowserTitle">Save offline in Browser</div>
   <div class="settings-item">
-    <input type="button" class="button button-primary" id="save-file-download-button" value="Save as .piskel" />
-    <div class="save-status">Your sprite will be downloaded as a .piskel file.</div>
+    <input type="button" class="button button-primary" id="save-localstorage-button" value="Save in Browser" data-i18n-value="saveSettingSectionSaveInBrowserLabel" />
+    <div class="save-status" data-i18n="saveSettingSectionSaveInBrowserDescription">Your piskel will be saved locally and will only be accessible from this browser.</div>
   </div>
+</script>
+
+<!-- save-gallery-partial -->
+<script type="text/template" id="save-gallery-partial">
+  <div class="settings-title" data-i18n="saveSettingSectionSaveOnlineTitle">Save online</div>
+  <div class="settings-item">
+    <input type="button" class="button button-primary" id="save-gallery-button" value="Save to Your Gallery" data-i18n-value="saveSettingSectionSaveToGalleryLabel" />
+    <!-- SaveController swaps the innerHTML of .save-online-status for the warning partial below,
+         so the description lives in a span: data-i18n replaces ALL children of its element. -->
+    <div class="save-status save-online-status"><span data-i18n="saveSettingSectionSaveOnlineDescription">Your piskel will be stored online in your gallery.</span></div>
+  </div>
+</script>
+
+<script type="text/template" id="save-gallery-warning-partial">
+  <div class="save-status-warning-icon icon-common-warning-red">&nbsp;</div>
+  <div class="save-status-warning-text" data-i18n="saveSettingSectionGalleryWarning">Saving to the gallery might fail due to the sprite size.</div>
+</script>
+
+<!-- save-gallery-unavailable-partial -->
+<script type="text/template" id="save-gallery-unavailable-partial">
 </script>

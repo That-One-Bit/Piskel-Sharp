@@ -17,6 +17,7 @@
       });
 
       pskl.Mutables.refThemeColors();
+      pskl.UserSettings.set("USER_THEME", theme);
       $.publish(Events.THEME_CHANGED);
     },
 

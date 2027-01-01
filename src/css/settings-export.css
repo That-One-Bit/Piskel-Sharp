@@ -134,7 +134,7 @@ Gif/Png Export Setting panel*/
 .export-panel-section {
   padding: 5px;
   margin-top: 10px;
-  border: 1px solid #151200;
+  border: 1px solid var(--settings-drawer-settings-item-border);
   border-radius: 2px;
 }
 

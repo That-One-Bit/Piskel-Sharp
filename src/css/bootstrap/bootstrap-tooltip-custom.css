@@ -6,3 +6,7 @@
 .tooltip {
   line-height: 20px;
 }
+
+.tooltip-inner {
+  max-width: 250px;
+}

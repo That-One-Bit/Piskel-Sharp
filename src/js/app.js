@@ -13,31 +13,49 @@
     init: function () {
       
       /**
-        * Piskel Sharp supports Internalization(i18n) by providing translations of its UI elements.
+        * Piskel Sharp supports Internalization (i18n) by providing translations of its UI elements.
+        * The original system was first curated and provided by Code.org's Piskel contributors, and
+        * further expanded for ease of development in Piskel Sharp. More information is found below.
         *
         * The available strings are in `src/js/Locales.js` file, with each list having every item needed at time.
-        * For example: `en_us` where `en` is English and `us` is United States
-        * Note that `en_us` should contain all available strings because this is the locale other
+        * For example: `en_US` where `en` is English and `US` is United States
+        * 
+        * Note that `en_US` should contain all available strings because this is the locale other
         * languages will fallback to if a translation from English doesn't exist.
+        * If the content doesn't exist in 'en_US', it might be in the template itself if
+        * the English content is still found.
         *
-        * The strings that we will be used depend on the window.piskel_locale. window.piskel_locale is the 4 letter locale
-        * code defined by users of the Piskel library so they can optionally load non-English strings
-        * into the Piskel UI. For example "en_us" or "es_es"
+        * The strings that will be used depend on the window.piskel_locale. window.piskel_locale is the 4 letter locale
+        * code defined by users of the Piskel Sharp library so they can optionally load non-English strings
+        * into the Piskel UI. For example, "en_US" or "es_MX" are valid options.
         *
-        * window.piskel_locales will contains all strings available, then we will use window.piskel_locale to select the language
+        * window.piskel_locales contains all strings available, then we will use window.piskel_locale to select the language
         * we want strings to be in. All of this is happening here: var i18n = window.piskel_locales[window.piskel_locale];
         * In the case that window.piskel_locale is undefined, we set the strings to English by default
         *
         * Example Usage tools/drawing/SimplePen.js:
-        * this.helpText = i18n.simplePenDrawingTool()
+        * `this.helpText = i18n.simplePenDrawingTool()`
         * Now when the user hovers over the Pen tool, they will see the translation based on the locale
         * The i18n object is passed in the Controllers that have text to translate. For example ToolController takes in the
         * i18n object so that it can be used in all the Tools like Stroke and Pen Tool
         * 
-        * Piskel Sharp has added a new switchLocale() function that
-        * can be called from either the console or the dropdown in the
-        * settings drawer. You can find switchLocale()'s logic at the
-        * bottom of this file.
+        * This system has been further improved for Piskel Sharp by introducing testing methods found in
+        * `pskl.utils.LocaleUtils` (`src/js/utils/LocaleUtils`)
+        * These methods include:
+        *   - A switchLocale(locale) method used to switch the current window's piskel_locale value and update
+        *   - An applyTo(root, i18n, src) method to update the content for the specified root element
+        *     with the i18n key found on the element's template. An optional `src` parameter is used
+        *     to specify where the method was called from for easier debugging when testing.
+        *   - A getValue(locale, key) method to get the value of a specified key for a certain language OTF
+        *   - A getKey(locale, value) method to get keys that contain the specified value in the language.
+        *     This will provide multiple for smaller value queries.
+        *   - A localeExists(locale) method to check if the specified locale actually exists.
+        *   - A localeKeyExists(locale, key) method to check if the specified key exists in the specified locale.
+        *   - A localeKeyReturnsString(locale, key) method to check if the specified key returns a string for the specified locale.
+        *     Mainly built for older versions of Piskel Sharp, but still a good check.
+        * 
+        * While the internalization for Piskel Sharp isn't complete, it is always being worked on and improved.
+        * The following is what sets the system in motion from a user standpoint.
       */
 
       if (window.piskel_locale === undefined) {
@@ -48,16 +66,18 @@
       console.log("UserSettings Locale: ", pskl.UserSettings.get(pskl.UserSettings.USER_LOCALE));
 
       /**
-        * Piskel Sharp also supports themes via CSS properties.
+        * Piskel Sharp supports theming via CSS properties.
         * 
-        * Every theme is available in `src/css/themes.css` as different styles.
-        * The name of the theme is appended to both the HTML and BODY elements.
+        * Every theme is available in `src/css/themes.css` as different classes.
+        * The name of the theme is appended to both the document.html and document.body elements.
         * 
-        * To switch themes via the console, just set the UserSettings $USER_THEME variable.
-        * `pskl.UserSettings.$(VARNAME) = $VALUE`
+        * To switch themes, use `pskl.utils.ThemeUtils.switchTheme($themename)` or
+        * the built-in selection in the settings drawer.
         * 
-        * The default value is 'Piskel-Sharp' for the classic gold theme.
+        * The default theme is 'Piskel-Sharp', for the classic gold theme.
         * 'Original-Piskel' and 'Piskel-Ruby' are also available.
+        * 
+        * TODO:!IMPORTANT Revise this section as done above and work on ThemeUtils module.
       */
 
       if (window.piskel_theme === undefined) {

@@ -1,14 +1,14 @@
 <script type="text/html" id="templates/settings/preferences/grid.html">
   <div class="preferences-panel-grid">
+    <div class="settings-title" data-i18n="gridPreferencesSettingSectionGridOptionsTitle">GRID OPTIONS</div>
     <div class="settings-item">
-      <div class="settings-title">Grid Options</div>
-      <label>
+      <label for="enable-grid-checkbox" data-i18n="gridPreferencesSettingSectionEnableGridLabel">
         Enable grid
-        <input type="checkbox" value="1" class="enable-grid-checkbox" name="enable-grid-checkbox"/>
       </label>
+      <input type="checkbox" value="1" class="enable-grid-checkbox" name="enable-grid-checkbox" id="enable-grid-checkbox">
     </div>
     <div class="settings-item settings-item-grid-size">
-      <label>Grid size</label>
+      <label data-i18n="gridPreferencesSettingSectionGridThicknessLabel" style="width: fit-content; max-width: 87px">Grid Thickness</label>
       <div class="grid-size-container size-picker-container">
         <div class="size-picker-option"
           title="1px" rel="tooltip" data-placement="top" data-size="1"></div>
@@ -21,7 +21,7 @@
       </div>
     </div>
     <div class="settings-item settings-item-grid-spacing">
-      <label>Grid spacing</label>
+      <label data-i18n="gridPreferencesSettingSectionGridSpacingLabel">Grid Spacing</label>
       <div class="grid-spacing-container size-picker-container">
         <div class="size-picker-option"
           title="1px" rel="tooltip" data-placement="top" data-size="1"></div>
@@ -40,7 +40,7 @@
       </div>
     </div>
     <div class="settings-item settings-item-grid-color">
-      <label>Grid color</label>
+      <label data-i18n="gridPreferencesSettingSectionGridColorLabel">Grid Color</label>
       <div class="grid-colors-list"></div>
       <script type="text/template" id="color-list-item-template">
         <div class="grid-colors-item {{:selected}}"

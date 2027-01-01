@@ -64,7 +64,7 @@
       TRANSFORM_SHOW_MORE : false,
       PREFERENCES_TAB     : 'misc',
       USER_LOCALE         : formatLocale,
-      USER_THEME          : 'original'
+      USER_THEME          : 'Piskel-Sharp'
     },
 
     /**

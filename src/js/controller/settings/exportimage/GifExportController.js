@@ -176,7 +176,9 @@
       });
       this.uploadStatusContainerEl.innerHTML = 'Your image is now available at : ' + linkHtml;
     } else {
-      // FIXME : Should display error message instead
+      // I think this is what the fixme note was asking for
+      console.error(`Error : ${error} occurred.`)
+      this.uploadStatusContainerEl.innerHTML = `Error : ${error} occurred.`
     }
   };
 

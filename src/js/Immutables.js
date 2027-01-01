@@ -58,6 +58,5 @@
 
     // DATA CHECKS
     themes : ['Piskel-Sharp', 'Original-Piskel'],
-    locales : ['en_US', 'es_MX']
   };
 })();

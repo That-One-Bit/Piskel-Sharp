@@ -1,12 +1,12 @@
 <script type="text/html" id="templates/settings/export/misc.html">
   <div class="export-panel-misc">
-    <div class="export-panel-header export-info">
+    <div class="export-panel-header export-info" data-i18n="miscExportSettingSectionDesc">
       Less usual export formats. Feedback and improvements welcome.
     </div>
     <div class="export-panel-section">
       <div style="padding-bottom: 5px">
-        <span class="highlight">Export as SVG: </span>
-        <span class="export-info">
+        <span class="highlight" data-i18n="miscExportSettingSectionExportAsSvg">Export as SVG: </span>
+        <span class="export-info" data-i18n="miscExportSettingSectionSvgExportInformation">
           Scalable vector graphic. Animated if multiple frames.
         </span>
       </div>
@@ -16,29 +16,30 @@
         <label for="svg-loop-checkbox"
                title="Check to loop the animation indefinitely."
                rel="tooltip"
-               data-placement="top">Loop animation</label>
+               data-placement="top"
+               data-i18n="miscExportSettingSectionLoopAnimation">Loop animation</label>
       </div>
-      <button type="button" class="button button-primary svg-download-button">
+      <button type="button" class="button button-primary svg-download-button" data-i18n="miscExportSettingSectionDownloadSvg">
         Download SVG
       </button>
     </div>
     <div class="export-panel-section">
       <div style="padding-bottom: 5px">
-        <span class="highlight">Export as BMP: </span>
-        <span class="export-info">
+        <span class="highlight" data-i18n="miscExportSettingSectionExportAsBmp">Export as BMP: </span>
+        <span class="export-info" data-i18n="miscExportSettingSectionBmpExportInformation">
           All frames as 32-bit bitmaps with transparency.
         </span>
       </div>
-      <button type="button" class="button button-primary bmp-download-button">Download ZIP</button>
+      <button type="button" class="button button-primary bmp-download-button" data-i18n="miscExportSettingSectionDownloadZip">Download ZIP</button>
     </div>
     <div class="export-panel-section">
       <div style="padding-bottom: 5px">
-        <span class="highlight">Export as C File: </span>
-        <span class="export-info">
+        <span class="highlight" data-i18n="miscExportSettingSectionExportAsCFile">Export as C File: </span>
+        <span class="export-info" data-i18n="miscExportSettingSectionCFileExportInformation">
           C file with frame rendered as array.
         </span>
       </div>
-      <button type="button" class="button button-primary c-download-button">Download C file</button>
+      <button type="button" class="button button-primary c-download-button" data-i18n="miscExportSettingSectionDownloadCFile">Download C file</button>
     </div>
   </div>
 </script>

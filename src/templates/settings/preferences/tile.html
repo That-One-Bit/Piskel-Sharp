@@ -1,16 +1,17 @@
 <script type="text/html" id="templates/settings/preferences/tile.html">
   <div class="preferences-panel-tile">
+    <div class="settings-title" data-i18n="tilePreferencesSettingSectionTileOptionsTitle">TILE OPTIONS</div>
     <div class="settings-item">
-      <label>
+      <label for="tile-mode-checkbox" data-i18n="tilePreferencesSettingSectionEnableTileModeLabel">
         Enable tile mode
-        <input type="checkbox" value="1" class="tile-mode-checkbox" name="tile-mode-checkbox"/>
       </label>
+      <input type="checkbox" value="1" class="tile-mode-checkbox" name="tile-mode-checkbox" id="tile-mode-checkbox">
     </div>
 
     <div class="settings-item">
-      <label>Mask opacity</label>
+      <label for="tile-mask-opacity" data-i18n="tilePreferencesSettingSectionMaskOpacityLabel">Mask opacity</label>
       <input type="range" min="0" max="0.5" step="0.01"
-        class="settings-opacity-input tile-mask-opacity-input" name="tile-mask-opacity"/>
+        class="settings-opacity-input tile-mask-opacity-input" name="tile-mask-opacity" id="tile-mask-opacity">
       <span class="settings-opacity-text tile-mask-opacity-text"></span>
     </div>
   </div>

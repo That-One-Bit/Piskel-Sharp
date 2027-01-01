@@ -39,6 +39,6 @@
       });
     }).join('');
 
-    document.querySelector('.changelog-entries').innerHTML = html;
+    document.querySelector('.changelog-entries').innerHTML = '<h1>Sorry, no Changelog data yet...</h1>'; // Change to $html for 0.3.0 stable
   };
 })();

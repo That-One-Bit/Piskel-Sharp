@@ -1,46 +1,38 @@
 <script type="text/html" id="templates/settings/preferences/misc.html">
   <div class="preferences-panel-misc">
     <div class="settings-item">
-      <label>Background</label>
+      <label data-i18n="miscPreferencesSettingSectionBackgroundLabel">Background</label>
       <div class="background-picker-wrapper">
-<div class="background-picker high-light-picker-background" data-background="high-light-canvas-background" rel="tooltip" data-placement="bottom" data-original-title="light / high contrast">
-        </div>
-        <div class="background-picker low-light-picker-background" data-background="low-light-canvas-background" rel="tooltip" data-placement="bottom" title="light / low contrast">
-        </div>
-        <div class="background-picker high-medium-light-picker-background" data-background="high-medium-light-canvas-background" rel="tooltip" data-placement="bottom" title="medium light / high contrast">
-        </div>
-        <div class="background-picker low-medium-light-picker-background" data-background="low-medium-light-canvas-background" rel="tooltip" data-placement="bottom" title="medium light / low contrast">
-        </div>
-        <div class="background-picker very-low-medium-light-picker-background" data-background="very-low-medium-light-canvas-background" rel="tooltip" data-placement="bottom" title="medium light / very low contrast">
-        </div>
-        <div class="background-picker high-medium-dark-picker-background" data-background="high-medium-dark-canvas-background" rel="tooltip" data-placement="bottom" title="medium dark / high contrast">
-        </div>
-        <div class="background-picker low-medium-dark-picker-background" data-background="low-medium-dark-canvas-background" rel="tooltip" data-placement="bottom" title="medium dark / low contrast">
-        </div>
-        <div class="background-picker very-low-medium-dark-picker-background" data-background="very-low-medium-dark-canvas-background" rel="tooltip" data-placement="bottom" title="medium dark / very low contrast">
-        </div>
-        <div class="background-picker high-dark-picker-background" data-background="high-dark-canvas-background" rel="tooltip" data-placement="bottom" title="dark / high contrast">
-        </div>
-        <div class="background-picker low-dark-picker-background" data-background="low-dark-canvas-background" rel="tooltip" data-placement="bottom" title="dark / low contrast">
-        </div>
+        <!-- TODO:!IMPORTANT Add data i18n titles and keys for each background -->
+        <div class="background-picker high-light-picker-background" data-background="high-light-canvas-background" rel="tooltip" data-placement="bottom" title="light / high contrast"></div>
+        <div class="background-picker low-light-picker-background" data-background="low-light-canvas-background" rel="tooltip" data-placement="bottom" title="light / low contrast"></div>
+        <div class="background-picker high-medium-light-picker-background" data-background="high-medium-light-canvas-background" rel="tooltip" data-placement="bottom" title="medium light / high contrast"></div>
+        <div class="background-picker low-medium-light-picker-background" data-background="low-medium-light-canvas-background" rel="tooltip" data-placement="bottom" title="medium light / low contrast"></div>
+        <div class="background-picker very-low-medium-light-picker-background" data-background="very-low-medium-light-canvas-background" rel="tooltip" data-placement="bottom" title="medium light / very low contrast"></div>
+        <div class="background-picker high-medium-dark-picker-background" data-background="high-medium-dark-canvas-background" rel="tooltip" data-placement="bottom" title="medium dark / high contrast"></div>
+        <div class="background-picker low-medium-dark-picker-background" data-background="low-medium-dark-canvas-background" rel="tooltip" data-placement="bottom" title="medium dark / low contrast"></div>
+        <div class="background-picker very-low-medium-dark-picker-background" data-background="very-low-medium-dark-canvas-background" rel="tooltip" data-placement="bottom" title="medium dark / very low contrast"></div>
+        <div class="background-picker high-dark-picker-background" data-background="high-dark-canvas-background" rel="tooltip" data-placement="bottom" title="dark / high contrast"></div>
+        <div class="background-picker low-dark-picker-background" data-background="low-dark-canvas-background" rel="tooltip" data-placement="bottom" title="dark / low contrast"></div>
       </div>
     </div>
 
-    <div class="settings-item">
-      <label>Layer opacity</label>
-      <input type="range" class="settings-opacity-input layer-opacity-input" name="layer-opacity" min="0"  max="1" step="0.05"/>
+    <div class="settings-item" style="display: flex; align-items: center;">
+      <label data-i18n="miscPreferencesSettingSectionLayerOpacityLabel" for="layer-opacity-input">Layer opacity</label>
+      <input type="range" class="settings-opacity-input layer-opacity-input" name="layer-opacity" min="0"  max="1" step="0.05" id="layer-opacity-input"/>
       <span class="settings-opacity-text layer-opacity-text"></span>
     </div>
 
     <div class="settings-item">
-      <label>Maximum FPS</label>
-      <input type="text" class="textfield  textfield-small  max-fps-input" autocomplete="off" name="max-fps"/>
+      <label data-i18n="miscPreferencesSettingSectionMaximumFPSLabel" for="max-fps-input">Maximum FPS</label>
+      <input type="text" class="textfield  textfield-small  max-fps-input" autocomplete="off" name="max-fps"id="max-fps-input">
     </div>
 
     <div class="settings-item selector-item">
-      <label style="display: block; text-align: center;">
+      <label style="display: block; text-align: center;" data-i18n="miscPreferencesSettingSectionColorFormatSelectorLabel" for="color-format-toggle">
         Color Format 
-        <input type="checkbox" id="color-format-toggle" class="dropdown-toggle"> 
+      </label>
+      <input type="checkbox" id="color-format-toggle" class="dropdown-toggle"> 
         <label for="color-format-toggle" class="dropdown-header"> 
           <span id="current-color-format-display" class="current-value">Hex</span> 
           <span class="arrow">▼</span> 
@@ -49,13 +41,13 @@
           <li><button type="button" data-value="hex">Hex</button></li> 
           <li><button type="button" data-value="rgb">RGB</button></li> 
         </ul> 
-      </label>
     </div>
 
     <div class="settings-item selector-item">
-      <label style="display: block; text-align: center;">
+      <label style="display: block; text-align: center;" data-i18n="miscPreferencesSettingSectionLanguageSelectorLabel" for="locale-toggle">
         Language
-        <input type="checkbox" id="locale-toggle" class="dropdown-toggle"> 
+      </label>
+      <input type="checkbox" id="locale-toggle" class="dropdown-toggle"> 
         <label for="locale-toggle" class="dropdown-header"> 
           <span id="current-locale-display" class="current-value">English (US)</span> 
           <span class="arrow">▼</span> 
@@ -64,15 +56,15 @@
           <li><button type="button" data-value="en_US">English (US)</button></li> 
           <li><button type="button" data-value="es_MX">Español (MX)</button></li> 
         </ul> 
-      </label>
     </div>
 
     <div class="settings-item selector-item">
-      <label style="display: block; text-align: center;">
+      <label style="display: block; text-align: center;" data-i18n="miscPreferencesSettingSectionThemeSelectorLabel" for="theme-toggle">
         Theme
-        <input type="checkbox" id="theme-toggle" class="dropdown-toggle"> 
+      </label>
+      <input type="checkbox" id="theme-toggle" class="dropdown-toggle"> 
         <label for="theme-toggle" class="dropdown-header"> 
-          <span id="current-theme-display" class="current-value">Golden Sharp</span> 
+          <span id="current-theme-display" class="current-value">Piskel Sharp</span> 
           <span class="arrow">▼</span> 
         </label> 
         <ul class="dropdown-options theme-options"> 
@@ -80,14 +72,13 @@
           <li><button type="button" data-value="Piskel-Ruby">Piskel Ruby</button></li> 
           <li><button type="button" data-value="Original-Piskel">Original Piskel</button></li> 
         </ul> 
-      </label>
     </div>
 
     <div class="settings-item">
-      <label>
+      <label data-i18n="miscPreferencesSettingSectionIgnoreWarningsLabel" for="ignore-warnings-checkbox">
         Ignore warnings
-        <input type="checkbox" value="1" class="ignore-warnings-checkbox" name="ignore-warnings-checkbox" />
       </label>
+      <input type="checkbox" value="1" class="ignore-warnings-checkbox" name="ignore-warnings-checkbox" id="ignore-warnings-checkbox">
     </div>
   </div>
 </script>

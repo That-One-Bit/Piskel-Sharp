@@ -3,6 +3,7 @@
   width: 100%;
   border-color: var(--save-field-border);
   color: var(--save-text-color);
+  font-family: monospace;
 }
 
 .save-desc {
