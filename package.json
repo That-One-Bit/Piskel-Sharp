@@ -24,13 +24,11 @@
     "postinstall": "base-volta-off-of-nwjs",
     "test": "grunt test",
     "devhost": "grunt play",
-    "build": "grunt desktop",
     "build:web": "grunt build && nw dest/prod",
     "preversion": "grunt test build",
     "postversion": "git push && git push --tags && npm publish",
     "release": "grunt && node ./bin/copy-to-piskel-website",
     "build:win": "grunt desktop-win-x64",
-    "build:win-32": "grunt desktop-win-ia32",
     "build:mac": "grunt desktop-osx-x64",
     "build:mac-arm": "grunt desktop-osx-arm",
     "build:linux": "grunt desktop-linux-x64",
@@ -88,7 +86,7 @@
     "playwright": "^1.52.0"
   },
   "volta": {
-    "node": "26.12.1"
+    "node": "26.1.0"
   },
   "ManifestComments": [
     "Pin karma-jasmine to v4.0.2 since some tests fail on v5.0.0"
